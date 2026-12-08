@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schoolwise: fees, classes and admissions for Zimbabwean schools</title>
+<style>
+:root{--bg:#faf8f3;--surface:#fff;--ink:#18253a;--muted:#5a6578;--line:#e1dccf;--accent:#17784f;--accent-ink:#fff;--gold:#f0b429;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--surface:#18212e;--ink:#eef1f5;--muted:#a3adbd;--line:#2a3547;--accent:#3fc386;--accent-ink:#08150f;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:clamp(2.1rem,6vw,3.4rem)}h2{font-size:clamp(1.5rem,4vw,2.1rem)}h3{font-size:1.15rem}
+p{margin:0 0 1rem;max-width:64ch}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+.muted{color:var(--muted)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.3rem;text-decoration:none}
+nav a{margin-right:16px;text-decoration:none;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;margin:0 8px 10px 0}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card.hot{border:2px solid var(--accent)}
+ul{margin:10px 0 0;padding-left:1.2em}li{margin:6px 0}
+.soon{font-size:.75rem;font-weight:700;background:var(--gold);color:#18253a;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.price{font-family:Georgia,serif;font-size:1.9rem;margin:6px 0 2px}
+.hero{padding:44px 0 56px}.hero p{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.step{display:flex;gap:14px;align-items:flex-start}.step b{background:var(--accent);color:var(--accent-ink);border-radius:50%;min-width:34px;height:34px;display:grid;place-items:center}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#top">Schoolwise</a><nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn alt" style="margin:0;padding:8px 16px" href="app.html#login">Log in</a></nav></div></header>
+<main id="top">
+<div class="wrap hero">
+  <h1>Your school office, classrooms and new admissions in one place.</h1>
+  <p>Schoolwise helps primary and secondary schools in Zimbabwe record fees, take attendance, publish term reports and receive applications online. Parents follow everything from their phones.</p>
+  <a class="btn" href="app.html#apply">Apply to a school</a><a class="btn" href="app.html#register">Register your school</a><a class="btn alt" href="app.html#login">Log in</a>
+  <p class="muted" style="font-size:1rem;margin-top:6px">Already have a child at a school? <a href="app.html">Find the school</a> to see fees, reports and homework.</p>
+</div>
+
+<section id="features"><div class="wrap">
+  <h2>Made for three groups of people</h2>
+  <div class="grid">
+    <div class="card"><h3>Parents</h3><ul><li>See your child’s balance, receipts, homework, reports and messages from the school</li><li>Apply to any school that is open for applications</li><li>No app to install</li></ul></div>
+    <div class="card"><h3>Teachers</h3><ul><li>Register your class and take the daily register</li><li>Enter marks for your own subject</li><li>Post homework and report a concern in one tap</li></ul></div>
+    <div class="card"><h3>Headmaster and administrator</h3><ul><li>The headmaster approves every teacher and administrator, and compiles and prints the reports</li><li>The administrator sets fees, records payments with numbered receipts, and handles applications and notices</li><li>A boarding master (Premium) sets up hostels and rooms and places boarders by gender</li><li>Import your pupils from a spreadsheet and promote classes each year</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Primary and secondary, each done properly</h2>
+  <div class="grid">
+    <div class="card"><h3>Primary schools</h3><p>One class teacher per class. The teacher registers pupils, takes attendance and writes the whole term report.</p></div>
+    <div class="card"><h3>Secondary schools</h3><p>Subject teachers choose the subjects and classes they teach. Each enters marks for their own subject, and Schoolwise gathers them into one report per student. A student taught by two teachers is never entered twice.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="step"><b>1</b><div><h3>Register your school</h3><p>Choose Primary or Secondary. We approve new schools before they go live.</p></div></div>
+    <div class="step"><b>2</b><div><h3>Teachers join</h3><p>Teachers ask to join and you approve them. They add their students with a parent’s WhatsApp number.</p></div></div>
+    <div class="step"><b>3</b><div><h3>Parents follow along</h3><p>Parents log in with the admission number to see fees, reports and homework.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Online applications</h2>
+  <p>Parents create one account, add their child’s details and results, and apply to any school that is open. Form 1 to Form 4 applications use Grade 7 results, and Form 5 and Form 6 use Form 4 results, with a photo of the result slip. The school reviews each application and makes an offer, joins a waiting list or declines. When a parent accepts one offer, their other applications are withdrawn. The school then enrols the student with one button.</p>
+  <a class="btn" href="app.html#apply">Apply to a school</a>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>What is free, what is Premium and Premium+</h2>
+  <div class="grid">
+    <div class="card"><h3>Free</h3><div class="price">US$0</div><p class="muted">For running your classrooms and fee records.</p>
+      <ul><li>Your school listed and found by parents</li><li>Teachers and your administrator join, the headmaster approves them</li><li>Pupil lists, subject classes and daily attendance</li><li>Homework, urgent reports and absence messages on WhatsApp</li><li>Term reports: write, compile, publish and print</li><li>Fees by grade, payments recorded, numbered receipts</li><li>Import pupils from a spreadsheet and promote classes to the next year</li><li>Sports and school notices that parents see when they log in</li><li>Parents see balances, reports and homework</li></ul></div>
+    <div class="card hot"><h3>Premium</h3><p class="muted">Everything in Free, plus the features that bring in fees and new pupils.</p>
+      <ul><li>Online applications with results, slips and offers</li><li>Expenses ledger with a monthly summary of money in and out</li><li>Boarding: hostels, rooms and automatic room allocation, with a boarding master role</li><li>Parents pay by Paynow or EcoCash, with balances in ZiG at your bank rate</li><li>We set it up for you and support you on WhatsApp</li><li>Fee reminders sent to parents automatically on WhatsApp</li></ul></div>
+    <div class="card"><h3>Premium+</h3><p class="muted">Everything in Premium, plus the eLibrary.</p>
+      <ul><li>eLibrary: teachers upload notes, past papers, worksheets and videos for their classes</li><li>Parents open the material from their page, also during the holidays</li><li>Material for one class or the whole school</li><li>Links to videos and websites as well as files</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:18px;overflow-x:auto"><h3>Prices by school size</h3>
+    <table style="width:100%;border-collapse:collapse;min-width:420px">
+      <tr style="text-align:left"><th style="padding:8px 6px">Pupils in your school</th><th style="padding:8px 6px">Premium</th><th style="padding:8px 6px">Premium+</th></tr>
+      <tr><td style="padding:8px 6px">Up to 300</td><td style="padding:8px 6px"><b>US$99</b> a term<br><span class="muted">or US$38 a month</span></td><td style="padding:8px 6px"><b>US$189</b> a term<br><span class="muted">or US$72 a month</span></td></tr>
+      <tr><td style="padding:8px 6px">301 to 600</td><td style="padding:8px 6px"><b>US$149</b> a term<br><span class="muted">or US$57 a month</span></td><td style="padding:8px 6px"><b>US$279</b> a term<br><span class="muted">or US$107 a month</span></td></tr>
+      <tr><td style="padding:8px 6px">601 to 1000</td><td style="padding:8px 6px"><b>US$219</b> a term<br><span class="muted">or US$84 a month</span></td><td style="padding:8px 6px"><b>US$389</b> a term<br><span class="muted">or US$149 a month</span></td></tr>
+      <tr><td style="padding:8px 6px">Over 1000</td><td style="padding:8px 6px"><b>US$299</b> a term<br><span class="muted">or US$115 a month</span></td><td style="padding:8px 6px"><b>US$519</b> a term<br><span class="muted">or US$199 a month</span></td></tr>
+    </table>
+    <p class="muted" style="margin-top:10px">Paying for the whole term costs less than paying month by month.</p></div>
+  <p class="muted" style="margin-top:14px">A term is about four months. To start Premium or Premium+, message us on WhatsApp.</p>
+  <a class="btn" href="https://wa.me/263779137120">Start Premium on WhatsApp</a><a class="btn alt" href="app.html#register">Register free</a>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Do parents need to install an app?</summary><p>No. Schoolwise works in the phone’s browser.</p></details>
+  <details><summary>Who can see my child’s results and details?</summary><p>Only the schools a parent applies to, and only while the application is live. Teachers see only their own classes.</p></details>
+  <details><summary>Does Schoolwise hold the school fees?</summary><p>No. Parents pay your school’s own Paynow or EcoCash details, and your office records the payment.</p></details>
+  <details><summary>How do I upgrade to Premium?</summary><p>Message us on WhatsApp and we switch your school over.</p></details>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ready to begin?</h2>
+  <a class="btn" href="app.html#apply">Apply to a school</a><a class="btn" href="app.html#register">Register your school</a><a class="btn alt" href="app.html#login">Log in</a>
+  <p class="muted">Questions? WhatsApp us on <a href="https://wa.me/263779137120">077 913 7120</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Schoolwise · Made for schools in Zimbabwe</div></footer>
+</body>
+</html>

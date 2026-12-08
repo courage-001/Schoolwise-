@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schoolwise: school fees and parent updates</title>
+<style>
+:root{--bg:#faf8f3;--surface:#fff;--ink:#18253a;--muted:#5a6578;--line:#e1dccf;--accent:#17784f;--accent-ink:#fff;--gold:#f0b429;--danger:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--surface:#18212e;--ink:#eef1f5;--muted:#a3adbd;--line:#2a3547;--accent:#3fc386;--accent-ink:#08150f;--danger:#ff8a80;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5rem}
+h1{font-size:1.8rem}h2{font-size:1.3rem}p{margin:0 0 .8rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 48px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.9rem}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+.chk{display:flex;align-items:center;font-weight:500;margin:12px 0 0}
+textarea{min-height:90px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 14px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;padding:10px 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;margin:14px 6px 0 0;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.15),0 6px 14px -6px var(--accent);transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}.btn:active{transform:none;filter:none}.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.btn.sm{padding:5px 11px;margin:0;font-weight:500}
+.btn.link{background:none;border:0;color:var(--ink);padding:0;margin:0;font-weight:700;text-decoration:underline;box-shadow:none}.btn.link:hover{transform:none;filter:none}
+.muted{color:var(--muted)}.err{color:var(--danger)}
+.tag{display:inline-block;background:var(--danger);color:#fff;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.list>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-top:18px}
+.tabs button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);padding:11px 13px;border-radius:14px;font:inherit;font-weight:600;font-size:.92rem;line-height:1.25;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.tabs button:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 16px -10px rgba(0,0,0,.35)}
+.tabs button .ti{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:1.1rem}
+.tabs button[aria-current="true"]{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#000));color:var(--accent-ink);border-color:transparent;box-shadow:0 10px 20px -12px var(--accent)}
+.tabs button[aria-current="true"] .ti{background:rgba(255,255,255,.22)}
+.tabs.two{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.pro{font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--gold);color:#18253a;border-radius:99px;padding:1px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.warn{font-weight:600;border-left:4px solid var(--gold);padding:2px 0 2px 12px;margin:0 0 12px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+.big{font-family:Georgia,serif;font-size:2rem}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:.85rem;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;max-width:90%;z-index:9}
+input[type=radio]{width:auto;margin-right:6px}
+@media print{.top,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #000}}
+.rc td{padding:6px 10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" hidden role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL"; // Supabase > Project Settings > API
+var SUPABASE_KEY="YOUR_SUPABASE_PUBLISHABLE_KEY";
+var sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var GR=["ECD A","ECD B","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"];
+var KINDS=["Absent","Sick","Behaviour","Fees","Other"];
+var SEC=["Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"];
+var PRI=GR.slice(0,9);
+function SG(){return isSec()?SEC:PRI}
+function isPriG(g){return PRI.indexOf(g)>-1}
+function clsLabel(g,st){return st?(String(st).length===1?g+st:g+" "+st):g}
+function strOf(g){return (S.streams||[]).filter(function(x){return x.grade===g})}
+function cvalue(g,st){return g+"|"+(st||"")}
+function splitC(v){v=String(v||"");var i=v.indexOf("|");return i<0?{grade:v,stream:""}:{grade:v.slice(0,i),stream:v.slice(i+1)}}
+function clsMatch(x,v){if(!v)return true;var c=splitC(v);return x.grade===c.grade&&(!c.stream||x.stream===c.stream)}
+function classOpts(sel,allLabel,list){
+  var h="";(list||SG()).forEach(function(g){var ss=strOf(g),v0=cvalue(g,"");
+    if(!ss.length){h+='<option value="'+E(v0)+'"'+(sel===v0?' selected':'')+'>'+E(g)+'</option>';return}
+    if(allLabel)h+='<option value="'+E(v0)+'"'+(sel===v0?' selected':'')+'>'+E(g)+' (all streams)</option>';
+    ss.forEach(function(x){var v=cvalue(g,x.name);h+='<option value="'+E(v)+'"'+(sel===v?' selected':'')+'>'+E(clsLabel(g,x.name))+'</option>'})});
+  return h}
+function typeLabel(t){return t==="secondary"?"Secondary school":"Primary school"}
+function isSec(){return !!S.school&&S.school.school_type==="secondary"}
+function homeG(){return isSec()&&S.mem&&S.mem.role==="teacher"&&S.mem.home_grade?S.mem.home_grade:null}
+function homeLabel(){return clsLabel(S.mem.home_grade,S.mem.home_stream)}
+function homeRoster(){var g=homeG(),st=S.mem.home_stream;return g?S.stu.filter(function(x){return x.grade===g&&(!st||x.stream===st)}):[]}
+function mineClass(s){return !!s&&((S.mem.grade===s.grade&&(!S.mem.stream||S.mem.stream===s.stream))||(homeG()&&homeG()===s.grade&&(!S.mem.home_stream||S.mem.home_stream===s.stream)))}
+function curGrp(){var k=S.grp,g=S.groups.filter(function(x){return x.subject+"|"+x.grade+"|"+(x.stream||"")===k})[0];return g||S.groups[0]||null}
+function roster(){
+  if(!isSec()||S.mem.role!=="teacher")return S.stu;
+  var g=curGrp();if(!g)return[];
+  var ids={};S.enr.forEach(function(e){if(e.subject===g.subject&&e.grade===g.grade)ids[e.student_id]=1});
+  return S.stu.filter(function(x){return ids[x.id]&&(!g.stream||x.stream===g.stream)});
+}
+function termList(){var y=new Date().getFullYear(),l=[],i;for(i=1;i<=3;i++)l.push(y+" Term "+i);for(i=1;i<=3;i++)l.push((y-1)+" Term "+i);return l}
+function curTerm(){var d=new Date(),m=d.getMonth()+1;return d.getFullYear()+" Term "+(m<=4?1:m<=8?2:3)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var S={view:"find",schools:[],q:"",school:null,user:null,mem:null,tab:"stu",stu:[],mems:[],asg:[],reqs:[],gf:[],reps:[],sel:null,par:null,signup:false,reg:false,pay:[],att:{},attH:{},attAll:[],attDate:today(),my:[],pend:[],isPA:false,rid:null,cards:[],rates:[],term:curTerm(),rcStu:null,groups:[],grp:null,enr:[],smarks:[],cmpStu:null,rcAll:[],tas:[],kids:[],apps:[],ag:{},authFor:"staff",goApply:false,chId:null,apKid:null,apSchool:null,apGrade:null,aAll:[],aSet:[],aFilter:"",streams:[],rem:{},allSch:[],remTpl:"Dear {parent}, this is a friendly reminder from {school}. {child} (adm. {adm}) has a fees balance of {balance}. Please pay when you can. Thank you.",remGrade:"",remMin:1};
+var A=document.getElementById("app"),T=document.getElementById("toast"),tt;
+function E(t){var d=document.createElement("div");d.textContent=String(t==null?"":t);return d.innerHTML}
+function money(n){return "US$"+(Number(n)||0).toFixed(2)}
+function opts(list,sel){return list.map(function(g){return '<option'+(g===sel?' selected':'')+'>'+g+'</option>'}).join("")}
+function toast(m){T.textContent=m;T.hidden=false;clearTimeout(tt);tt=setTimeout(function(){T.hidden=true},4500)}
+function fail(e){toast((e&&e.message)||"Something went wrong. Try again.")}
+function fd(f){var o={};new FormData(f).forEach(function(v,k){o[k]=String(v).trim()});return o}
+function wa(p,t){var d=String(p).replace(/\D/g,"");if(d.charAt(0)==="0")d="263"+d.slice(1);return "https://wa.me/"+d+"?text="+encodeURIComponent(t)}
+function ok(r){if(r.error)throw r.error;return r.data}
+
+async function boot(){
+  render();
+  var r=await sb.auth.getSession();S.user=r.data.session?r.data.session.user:null;
+  sb.auth.onAuthStateChange(function(_e,s){S.user=s?s.user:null});
+  await loadSchools();
+  await route();
+}
+async function route(){
+  var h=location.hash.replace("#","");if(!h)return;
+  history.replaceState(null,"",location.pathname);
+  if(h==="apply"){S.authFor="parent";S.goApply=true;if(S.user)await openParent();else{S.signup=true;S.view="auth";render()}}
+  else if(h==="register"){S.reg=true;S.authFor="staff";if(S.user){S.view="reg";render()}else{S.signup=true;S.view="auth";render()}}
+  else if(h.indexOf("school=")===0){var sid=h.slice(7);var sc=S.schools.filter(function(x){return x.id===sid})[0];if(sc){S.school=sc;S.view="parent";S.par=null;render()}}
+  else if(h==="login"){S.authFor="staff";S.signup=false;S.loginHint=true;S.view="find";render()}
+}
+async function loadSchools(){
+  var r=await sb.from("schools").select("id,name,town,pay_url,paynow_url,ecocash_number,ecocash_name,school_type,apps_open,apps_close,plan,status").eq("status","approved").order("name");
+  if(r.error)return fail(r.error);S.schools=r.data;
+  if(S.user){
+    var m=await sb.from("school_members").select("role,schools(id,name,town,pay_url,paynow_url,ecocash_number,ecocash_name,school_type,apps_open,apps_close,plan,status)").eq("user_id",S.user.id);
+    S.my=m.error?[]:m.data.filter(function(x){return x.schools}).map(function(x){return x.schools});
+    var pa=await sb.rpc("is_platform_admin");S.isPA=!pa.error&&pa.data===true;
+    if(S.isPA){var al=await sb.from("schools").select("id,name,town,school_type,plan").eq("status","approved").order("name");S.allSch=al.error?[]:al.data;var pd=await sb.from("schools").select("id,name,town,created_at").eq("status","pending").order("created_at");S.pend=pd.error?[]:pd.data}else S.pend=[];
+  }else{S.my=[];S.isPA=false;S.pend=[]}
+  render();
+}
+async function loadStreams(){
+  try{S.streams=ok(await sb.from("streams").select("*").eq("school_id",S.school.id).order("seq"));
+    var m=await sb.from("schools").select("stream_mode").eq("id",S.school.id).maybeSingle();if(!m.error&&m.data)S.school.stream_mode=m.data.stream_mode}
+  catch(e){S.streams=[]}
+}
+async function enter(){
+  await loadStreams();
+  var m=ok(await sb.from("school_members").select("*").eq("school_id",S.school.id).eq("user_id",S.user.id).maybeSingle());
+  if(m){S.mem=m;S.tab=m.role==="teacher"?(isSec()&&m.home_grade?"hatt":"att"):m.role==="boarding"?"brd":"stu";S.view="dash";return loadDash()}
+  var q=ok(await sb.from("teacher_requests").select("*").eq("school_id",S.school.id).eq("user_id",S.user.id).maybeSingle());
+  S.view=q?"pending":"join";render();
+}
+async function loadDash(){
+  var id=S.school.id,adm=S.mem.role!=="teacher",sec=isSec(),g=S.mem.grade;
+  try{
+    await loadStreams();
+    S.tas=ok(await sb.from("teaching_assignments").select("*").eq("school_id",id));
+    S.groups=S.tas.filter(function(x){return x.user_id===S.user.id});
+    var grades=sec&&!adm?S.groups.map(function(x){return x.grade}).filter(function(v,i,a){return a.indexOf(v)===i}):[g];
+    if(sec&&!adm&&S.mem.home_grade&&grades.indexOf(S.mem.home_grade)<0)grades.push(S.mem.home_grade);
+    if(!grades.length)grades=["__none__"];
+    var sq=adm?sb.from("student_balances").select("*").eq("school_id",id).order("adm_no"):sb.from("students").select("*").eq("school_id",id).in("grade",grades).order("name");
+    var aq=sb.from("assignments").select("*").eq("school_id",id).order("created_at",{ascending:false});
+    var rq=sb.from("student_reports").select("*").eq("school_id",id).order("created_at",{ascending:false}).limit(100);
+    if(!adm){aq=aq.in("grade",grades);rq=rq.in("grade",grades)}
+    var res=await Promise.all([sq,aq,rq,
+      adm?sb.from("school_members").select("user_id,role,grade,full_name,stream,home_grade,home_stream").eq("school_id",id):null,
+      adm?sb.from("teacher_requests").select("*").eq("school_id",id):null,
+      adm?sb.from("grade_fees").select("*").eq("school_id",id).order("grade"):null,
+      adm?sb.from("payments").select("*").eq("school_id",id).order("created_at",{ascending:false}):null,
+      sb.from("attendance").select("*").eq("school_id",id).eq("date",adm?today():S.attDate),
+      !adm&&!sec?sb.from("report_cards").select("*").eq("school_id",id).eq("grade",g):null,
+      adm?sb.from("exchange_rates").select("*").eq("school_id",id).order("created_at",{ascending:false}):null,
+      sec&&!adm?sb.from("enrolments").select("*").eq("school_id",id):null,
+      sec?sb.from("subject_marks").select("*").eq("school_id",id).eq("term",S.term):null,
+      adm?sb.from("report_cards").select("*").eq("school_id",id).eq("term",S.term):null]);
+    var allS=ok(res[0]),mst=(!adm&&!sec&&S.mem.stream)?S.mem.stream:null;allS.forEach(function(x){x.cls=clsLabel(x.grade,x.stream)});S.left=allS.filter(function(x){return x.grade==="Left school"});S.stu=allS.filter(function(x){return x.grade!=="Left school"&&(!mst||x.stream===mst)});S.asg=ok(res[1]).filter(function(a){return !mst||!a.stream||a.stream===mst});S.reps=ok(res[2]);
+    if(adm){S.mems=ok(res[3]);S.reqs=ok(res[4]);S.gf=ok(res[5]);S.pay=ok(res[6]);S.rates=ok(res[9]);S.rcAll=ok(res[12])}
+    S.cards=res[8]?ok(res[8]):[];
+    S.enr=res[10]?ok(res[10]):[];
+    S.smarks=res[11]?ok(res[11]):[];
+    S.attAll=ok(res[7]);S.att={};
+    var gp=sec&&!adm?curGrp():null,subj=gp?gp.subject:"";
+    S.attAll.forEach(function(x){if(x.subject===subj)S.att[x.student_id]=x.status});
+    S.attH={};S.attAll.forEach(function(x){if(x.subject==="")S.attH[x.student_id]=x.status});
+    if(adm){var fr=await sb.from("fee_reminders").select("student_id,created_at").eq("school_id",id).order("created_at",{ascending:false});S.rem={};(fr.error?[]:fr.data).forEach(function(x){if(!S.rem[x.student_id])S.rem[x.student_id]=x.created_at});
+    await sb.rpc("expire_offers");S.aAll=ok(await sb.from("applications").select("*,applicants(*)").eq("school_id",id).order("created_at",{ascending:false}));S.aSet=ok(await sb.from("application_grades").select("*").eq("school_id",id).order("grade"))}
+    if(adm){var ex=await sb.from("expenses").select("*").eq("school_id",id).order("spent_on",{ascending:false}).limit(500);S.exp=ex.error?[]:ex.data}
+    if(adm){var pf=await sb.from("payment_proofs").select("*").eq("school_id",id).neq("status","draft").order("created_at",{ascending:false}).limit(200);S.proofs=pf.error?[]:pf.data}
+    if(adm){var hq=await Promise.all([sb.from("hostels").select("*").eq("school_id",id).order("seq"),sb.from("rooms").select("*").eq("school_id",id).order("seq"),sb.from("schools").select("board_min_paid_pct").eq("id",id).maybeSingle()]);S.hostels=hq[0].error?[]:hq[0].data;S.rooms=hq[1].error?[]:hq[1].data;S.bpct=hq[2].data?(hq[2].data.board_min_paid_pct||0):0}
+    var rl=await sb.from("result_releases").select("term").eq("school_id",id);S.rels=rl.error?[]:rl.data.map(function(x){return x.term});
+    if(S.mem.role==="admin"){var hq2=await sb.from("schools").select("results_hold_over").eq("id",id).maybeSingle();S.hold=hq2.data&&hq2.data.results_hold_over!=null?Number(hq2.data.results_hold_over):null}
+    if(isPlus()){var lq=await sb.from("library_items").select("*").eq("school_id",id).order("created_at",{ascending:false});S.lib=lq.error?[]:lq.data}else S.lib=[];
+    var nt=await sb.from("notices").select("*").eq("school_id",id).order("created_at",{ascending:false}).limit(50);S.notes=nt.error?[]:nt.data;
+  }catch(e){fail(e)}
+  render();
+}
+function stuName(id){var s=S.stu.filter(function(x){return x.id===id})[0];return s?s.name:"Student"}
+var STAT={submitted:"Submitted",review:"Under review",offered:"Offer made",waitlisted:"On the waiting list",declined:"Not successful",accepted:"Accepted",withdrawn:"Withdrawn",expired:"Offer expired",enrolled:"Enrolled"};
+function needsR(g){if(isPriG(g))return "bc";return ["Form 1","Form 2","Form 3","Form 4"].indexOf(g)>-1?"g7":(["Form 5","Form 6"].indexOf(g)>-1?"f4":"")}
+function reqText(g){var n=needsR(g);return n==="bc"?"A photo of the child’s birth certificate is required for this class.":n==="g7"?"Grade 7 results are required for this class.":n==="f4"?"Form 4 results are required for this class.":"No exam results are needed for this class."}
+function openSchools(){return S.schools.filter(function(x){return x.apps_open&&(!x.apps_close||x.apps_close>=today())})}
+function papplyCard(){return '<div class="card"><h2>Parents: apply to a school</h2><p class="muted">Create one account, add your child’s details and results, and apply to any school that is open for applications.</p><button class="btn" data-a="papply">Apply to a school</button></div>'}
+async function loadParent(){
+  var r=await Promise.all([sb.from("applicants").select("*").eq("owner_id",S.user.id).order("created_at"),sb.from("applications").select("*,schools(name,town,school_type)").order("created_at",{ascending:false})]);
+  S.kids=ok(r[0]);var ids=S.kids.map(function(k){return k.id});
+  S.apps=ok(r[1]).filter(function(a){return ids.indexOf(a.applicant_id)>-1});
+}
+async function loadAg(){
+  var r=ok(await sb.from("application_grades").select("school_id,grade,places"));S.ag={};
+  r.forEach(function(x){(S.ag[x.school_id]=S.ag[x.school_id]||[]).push(x)});
+}
+async function openParent(){
+  await sb.rpc("expire_offers");await loadParent();S.view="papp";
+  if(S.goApply){S.goApply=false;if(S.kids.length){await loadAg();S.view="apply"}}
+  render();
+}
+async function uploadSlip(file,tag){
+  var okType={"image/jpeg":"jpg","image/png":"png","application/pdf":"pdf"}[file.type];
+  if(!okType)throw new Error("Please upload a JPG, PNG or PDF file.");
+  if(file.size>5*1024*1024)throw new Error("That file is too big. The limit is 5 MB.");
+  var path=S.user.id+"/"+Date.now()+"-"+tag+"."+okType;
+  ok(await sb.storage.from("result-slips").upload(path,file,{contentType:file.type}));
+  return path;
+}
+function appRow(a){
+  var sc=a.schools||{},active=["submitted","review","offered","waitlisted"].indexOf(a.status)>-1,b="";
+  if(a.status==="offered")b+='<button class="btn sm" data-a="accept" data-id="'+E(a.id)+'">Accept offer</button> ';
+  if(active)b+='<button class="btn alt sm" data-a="withdraw" data-id="'+E(a.id)+'">'+(a.status==="offered"?'Decline offer':'Withdraw')+'</button>';
+  return '<div style="align-items:flex-start"><span><b>'+E(sc.name||"School")+'</b> · '+E(a.grade)+'<br><span class="muted">'+E(STAT[a.status]||a.status)+(a.status==="offered"&&a.offer_expires?' · reply by '+E(a.offer_expires):'')+(a.decision_note?' · '+E(a.decision_note):'')+'</span></span><span style="white-space:nowrap">'+b+'</span></div>';
+}
+function pappV(){
+  var h='<h1 style="margin-top:24px">My applications</h1><p class="muted">Apply to any school on Schoolwise that is open for applications.</p><div class="card"><button class="btn" data-a="newkid">Add a child</button>'+(S.kids.length?'<button class="btn alt" data-a="applynew">Apply to a school</button>':'')+'</div>';
+  if(!S.kids.length)return h+'<div class="card"><p class="muted">Start by adding your child’s details and exam results.</p></div>';
+  S.kids.forEach(function(k){
+    var as=S.apps.filter(function(a){return a.applicant_id===k.id});
+    h+='<div class="card"><h2>'+E(k.child_name)+'</h2><p class="muted">Birth certificate: '+(k.birth_cert?'added':'not added')+' · Grade 7 results: '+(k.grade7.length?'added':'not added')+' · Form 4 results: '+(k.form4.length?'added':'not added')+' · <button class="btn link" data-a="editkid" data-id="'+E(k.id)+'">Edit details</button></p>'+(as.length?'<div class="list">'+as.map(appRow).join("")+'</div>':'<p class="muted">No applications yet.</p>')+'</div>';
+  });
+  return h;
+}
+function childV(){
+  var k=S.kids.filter(function(x){return x.id===S.chId})[0]||{},g7=k.grade7||[],f4=k.form4||[],i,r7="",r4="",x;
+  var d7=["English","Mathematics","Shona","General Paper","",""],d4=["English Language","Mathematics","","","","","","","",""];
+  for(i=0;i<6;i++){x=g7[i]||{subject:g7.length?"":d7[i],result:""};r7+='<div class="row"><div><label>Subject</label><input name="g7s'+i+'" value="'+E(x.subject)+'" maxlength="40"></div><div><label>Result</label><input name="g7r'+i+'" value="'+E(x.result)+'" maxlength="20"></div></div>'}
+  for(i=0;i<10;i++){x=f4[i]||{subject:f4.length?"":d4[i],result:""};r4+='<div class="row"><div><label>Subject</label><input name="f4s'+i+'" value="'+E(x.subject)+'" maxlength="40"></div><div><label>Result</label><input name="f4r'+i+'" value="'+E(x.result)+'" maxlength="20"></div></div>'}
+  return '<p style="margin-top:20px"><button class="btn alt sm" data-a="backp">← Back</button></p><h1>'+(k.id?'Edit your child’s details':'Add your child')+'</h1><div class="card"><form data-f="kid"><p class="muted">Only the schools you apply to can see these details.</p><label>Child’s full name</label><input name="cname" required maxlength="80" value="'+E(k.child_name||"")+'"><div class="row"><div><label>Date of birth</label><input name="dob" type="date" value="'+E(k.date_of_birth||"")+'"></div><div><label>Previous school (optional)</label><input name="prev" maxlength="80" value="'+E(k.previous_school||"")+'"></div></div><div class="row"><div><label>Parent or guardian name</label><input name="pname" required maxlength="80" value="'+E(k.parent_name||"")+'"></div><div><label>Parent WhatsApp number</label><input name="pph" required inputmode="tel" placeholder="+263771234567" value="'+E(k.parent_phone||"")+'"></div></div>'+
+  '<div class="row"><div><label>Gender</label><select name="gender"><option value="">Choose</option><option value="M"'+(k.gender==="M"?" selected":"")+'>Male</option><option value="F"'+(k.gender==="F"?" selected":"")+'>Female</option></select></div><div><label>Day or boarding</label><select name="bd"><option value="0">Day pupil</option><option value="1"'+(k.boarding?" selected":"")+'>Boarding pupil</option></select></div></div>'+
+  '<h2 style="margin-top:22px">Birth certificate</h2><p class="muted">Needed for ECD A to Grade 7. Upload a clear photo or PDF of the child’s birth certificate (max 5 MB).</p><label>Photo or PDF of the birth certificate</label><input name="bcfile" type="file" accept="image/jpeg,image/png,application/pdf">'+(k.birth_cert?'<p class="muted">A birth certificate is already uploaded. Choose a file only to replace it.</p>':'')+
+  '<h2 style="margin-top:22px">Grade 7 results</h2><p class="muted">Needed for Form 1 to Form 4. Type each result exactly as it is printed on the slip.</p>'+r7+'<label>Photo or PDF of the Grade 7 result slip (max 5 MB)</label><input name="g7file" type="file" accept="image/jpeg,image/png,application/pdf">'+(k.grade7_slip?'<p class="muted">A slip is already uploaded. Choose a file only to replace it.</p>':'')+
+  '<h2 style="margin-top:22px">Form 4 results</h2><p class="muted">Needed for Form 5 and Form 6.</p>'+r4+'<label>Photo or PDF of the Form 4 result slip (max 5 MB)</label><input name="f4file" type="file" accept="image/jpeg,image/png,application/pdf">'+(k.form4_slip?'<p class="muted">A slip is already uploaded. Choose a file only to replace it.</p>':'')+'<button class="btn">Save</button></form></div>';
+}
+function applyV(){
+  var back='<p style="margin-top:20px"><button class="btn alt sm" data-a="backp">← Back</button></p><h1>Apply to a school</h1>',os=openSchools().filter(function(x){return !S.apLv||x.school_type===S.apLv});
+  var lvSel='<label for="aplv">Type of school</label><select id="aplv"><option value="">All schools</option><option value="primary"'+(S.apLv==="primary"?" selected":"")+'>Primary schools (ECD to Grade 7)</option><option value="secondary"'+(S.apLv==="secondary"?" selected":"")+'>Secondary schools (Form 1 to Form 6)</option></select>';
+  if(!os.length)return back+'<div class="card">'+lvSel+'<p class="muted" style="margin-top:12px">No school of this type is open for applications right now.</p></div>';
+  var kid=S.kids.filter(function(x){return x.id===S.apKid})[0]||S.kids[0];S.apKid=kid.id;
+  var sch=os.filter(function(x){return x.id===S.apSchool})[0]||os[0];S.apSchool=sch.id;
+  var gl=(S.ag[sch.id]||[]).map(function(x){return x.grade});
+  var gr=gl.indexOf(S.apGrade)>-1?S.apGrade:gl[0];S.apGrade=gr;
+  var need=needsR(gr),have=need==="bc"?(kid.birth_cert?1:0):need==="g7"?kid.grade7.length:need==="f4"?kid.form4.length:1;
+  return back+'<div class="card"><form data-f="apply">'+lvSel+'<label for="apkid">Child</label><select id="apkid">'+S.kids.map(function(k){return '<option value="'+E(k.id)+'"'+(k.id===kid.id?' selected':'')+'>'+E(k.child_name)+'</option>'}).join("")+'</select><label for="apsch">School</label><select id="apsch">'+os.map(function(x){return '<option value="'+E(x.id)+'"'+(x.id===sch.id?' selected':'')+'>'+E(x.name)+' · '+E(x.town)+' ('+typeLabel(x.school_type)+')</option>'}).join("")+'</select>'+
+  (gl.length?'<label for="apgr">Class applying for</label><select id="apgr">'+gl.map(function(g){return '<option'+(g===gr?' selected':'')+'>'+E(g)+'</option>'}).join("")+'</select><p class="muted" style="margin-top:10px">'+reqText(gr)+'</p>'+(have?'':'<p class="err">You have not added '+(need==="bc"?"the birth certificate photo":"these results")+' yet. <button type="button" class="btn link" data-a="editkid" data-id="'+E(kid.id)+'">Add them now</button></p>')+'<button class="btn">Send application</button>':'<p class="muted" style="margin-top:12px">This school has not chosen the classes it is taking yet.</p>')+'</form></div>';
+}
+function appsTabV(){
+  var taken=function(g){return S.aAll.filter(function(a){return a.grade===g&&["offered","accepted","enrolled"].indexOf(a.status)>-1}).length};
+  var top='<div class="card"><h2>Applications</h2><p class="muted">Parents can apply once your school is open for applications and has chosen the classes it is taking.</p><form data-f="aset"><label class="chk"><input type="checkbox" name="open"'+(S.school.apps_open?' checked':'')+'> Open for applications</label><label>Closing date (optional)</label><input name="close" type="date" value="'+E(S.school.apps_close||"")+'" style="max-width:220px"><button class="btn">Save</button></form></div>'+
+  '<div class="card"><h2>Classes taking applications</h2><form data-f="addag"><div class="row"><div><label>Class</label><select name="grade">'+opts(SG())+'</select></div><div><label>Places</label><input name="places" type="number" min="0" required></div></div><button class="btn">Add or update</button></form>'+(S.aSet.length?'<div class="list">'+S.aSet.map(function(x){return '<div><span><b>'+E(x.grade)+'</b> · '+x.places+' places · '+taken(x.grade)+' offered or taken</span><button class="btn alt sm" data-a="delag" data-g="'+E(x.grade)+'">Remove</button></div>'}).join("")+'</div>':'<p class="muted" style="margin-top:12px">Add the classes you are taking applications for.</p>')+'</div>';
+  var f=S.aFilter,list=S.aAll.filter(function(a){return!f||a.status===f});
+  var fsel='<select id="afil" style="max-width:220px" aria-label="Filter by status"><option value="">All statuses</option>'+Object.keys(STAT).map(function(k){return '<option value="'+k+'"'+(f===k?' selected':'')+'>'+STAT[k]+'</option>'}).join("")+'</select>';
+  var rows=list.map(function(a){
+    var k=a.applicants||{},n=needsR(a.grade),arr=n==="g7"?(k.grade7||[]):n==="f4"?(k.form4||[]):[],slip=n==="bc"?k.birth_cert:n==="g7"?k.grade7_slip:n==="f4"?k.form4_slip:null,st=a.status,b="";
+    var dec=function(v,l){return '<button class="btn sm" data-a="appdec" data-id="'+E(a.id)+'" data-s="'+v+'">'+l+'</button> '};
+    if(["submitted","review","waitlisted","offered","declined"].indexOf(st)>-1){if(st==="submitted")b+=dec("review","Review");if(st!=="offered")b+=dec("offered","Offer");if(st!=="waitlisted")b+=dec("waitlisted","Waitlist");if(st!=="declined")b+=dec("declined","Decline")}
+    if(st==="accepted")b+='<button class="btn sm" data-a="enrolapp" data-id="'+E(a.id)+'">Enrol</button> ';
+    var msg=wa(k.parent_phone||"","Hello "+(k.parent_name||"")+", this is "+S.school.name+" about "+(k.child_name||"your child")+"’s application for "+a.grade+". Status: "+STAT[st]+(a.offer_expires&&st==="offered"?", please reply by "+a.offer_expires:"")+".");
+    return '<tr><td>'+E(k.child_name||"")+(k.boarding?'<br><span class="muted">Boarding</span>':'')+'</td><td>'+E(a.grade)+'</td><td>'+(arr.length?arr.map(function(x){return E(x.subject)+' '+E(x.result)}).join(", "):n==="bc"?(slip?'Birth certificate':'<span class="err">No birth certificate</span>'):'None required')+(slip?' <button class="btn link" data-a="slip" data-p="'+E(slip)+'">'+(n==="bc"?'View photo':'View slip')+'</button>':'')+'</td><td>'+E(k.parent_name||"")+'<br><span class="muted">'+E(k.parent_phone||"")+'</span></td><td>'+E(STAT[st]||st)+'</td><td>'+b+'<a class="btn alt sm" target="_blank" rel="noopener" href="'+msg+'">WhatsApp</a></td></tr>'}).join("");
+  return top+'<div class="card tw"><h2>Applications received ('+list.length+')</h2>'+fsel+(list.length?'<table style="margin-top:12px"><tr><th>Child</th><th>Class</th><th>Results</th><th>Parent</th><th>Status</th><th></th></tr>'+rows+'</table>':'<p class="muted" style="margin-top:12px">No applications.</p>')+'</div>';
+}
+function isPrem(){return !!S.school&&(S.school.plan==="premium"||S.school.plan==="premium_plus")}
+function isPlus(){return !!S.school&&S.school.plan==="premium_plus"}
+function upgradePlus(what){return '<div class="card"><h2>Premium+ feature</h2><p>'+what+' is part of Schoolwise Premium+: everything in Premium, plus the eLibrary where teachers share notes and videos and parents can study at home. Premium+ is US$80 a month or US$250 a term for schools under 600 pupils, and US$120 a month or US$360 a term for 600 and above.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/263779137120?text='+encodeURIComponent("Hello, I would like Premium+ for "+S.school.name+".")+'">Upgrade on WhatsApp</a></div>'}
+function upgrade(what){return '<div class="card"><h2>Premium feature</h2><p>'+what+' is part of Schoolwise Premium. Premium is US$40 a month or US$99 a term for schools under 600 pupils, and US$80 a month or US$229 a term for 600 and above.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/263779137120?text='+encodeURIComponent("Hello, I would like Premium for "+S.school.name+".")+'">Upgrade on WhatsApp</a></div>'}
+function remMsg(s){return S.remTpl.replace(/\{parent\}/g,s.guardian_name).replace(/\{child\}/g,s.name).replace(/\{school\}/g,S.school.name).replace(/\{adm\}/g,s.adm_no).replace(/\{balance\}/g,money(s.balance))}
+function remindV(){
+  if(!isPrem())return upgrade("Fee reminders");
+  var min=Number(S.remMin)||0;
+  var list=S.stu.filter(function(x){return Number(x.balance)>=Math.max(min,0.01)&&clsMatch(x,S.remGrade)});
+  var owed=list.reduce(function(t,x){return t+Number(x.balance)},0);
+  var rows=list.map(function(x){var last=S.rem[x.id];return '<tr><td>'+E(x.name)+'</td><td>'+E(x.cls||x.grade)+'</td><td>'+money(x.balance)+'</td><td>'+(last?new Date(last).toLocaleDateString():'Never')+'</td><td><a class="btn sm" data-a="remind" data-id="'+E(x.id)+'" target="_blank" rel="noopener" href="'+wa(x.guardian_phone,remMsg(x))+'">Send on WhatsApp</a></td></tr>'}).join("");
+  return '<div class="card"><h2>Send automatically</h2><p class="muted">Sends the approved Schoolwise reminder on WhatsApp to every parent in the list below, in one go. Parents already reminded in the last 7 days are skipped. The wording is fixed by WhatsApp, so it cannot be edited here.</p><button class="btn" data-a="autosend"'+(list.length?'':' disabled')+'>Send to '+list.length+' parent'+(list.length===1?'':'s')+' automatically</button></div><div class="card"><h2>Fee reminders</h2><p class="muted">Or send by hand. Edit the message, then press Send on WhatsApp beside each parent. WhatsApp opens with the message ready and you press send. Each reminder is recorded.</p><label>Message (use {parent}, {child}, {school}, {adm}, {balance})</label><textarea id="remtpl" maxlength="500">'+E(S.remTpl)+'</textarea><div class="row"><div><label for="remg">Class</label><select id="remg"><option value="">All classes</option>'+classOpts(S.remGrade,true)+'</select></div><div><label for="remmin">Owing at least (US$)</label><input id="remmin" type="number" min="0" step="1" value="'+E(S.remMin)+'"></div></div></div><div class="card tw"><h2>Parents who owe ('+list.length+' · '+money(owed)+')</h2>'+(list.length?'<table><tr><th>Student</th><th>Class</th><th>Balance</th><th>Last reminded</th><th></th></tr>'+rows+'</table>':'<p class="muted">Nobody owes fees with these settings.</p>')+'</div>';
+}
+function plansV(){
+  if(!S.isPA)return "";
+  return '<div class="card tw"><h2>School plans</h2><table><tr><th>School</th><th>Type</th><th>Plan</th><th></th></tr>'+S.allSch.map(function(x){var PL={free:"Free",premium:"Premium",premium_plus:"Premium+"},MK={free:"Make Free",premium:"Make Premium",premium_plus:"Make Premium+"};return '<tr><td>'+E(x.name)+'<br><span class="muted">'+E(x.town)+'</span></td><td>'+E(typeLabel(x.school_type))+'</td><td>'+PL[x.plan||"free"]+'</td><td>'+["free","premium","premium_plus"].filter(function(q){return q!==(x.plan||"free")}).map(function(q){return '<button class="btn sm alt" data-a="setplan" data-id="'+E(x.id)+'" data-p="'+q+'">'+MK[q]+'</button> '}).join("")+'</td></tr>'}).join("")+'</table></div>';
+}
+function termSel(id){return '<select id="'+id+'">'+termList().map(function(t){return '<option'+(t===S.term?' selected':'')+'>'+t+'</option>'}).join("")+'</select>'}
+function payBlock(p){
+  var c=S.school,pn=c.paynow_url||c.pay_url,out="";
+  if(!(p.balance>0))return '<p>Fees are paid in full. Thank you.</p>';
+  if(pn)out+='<a class="btn" target="_blank" rel="noopener" href="'+E(pn)+'">Pay with Paynow</a>';
+  if(c.ecocash_number)out+='<p style="margin-top:14px"><b>EcoCash:</b> send to '+E(c.ecocash_number)+(c.ecocash_name?' ('+E(c.ecocash_name)+')':'')+'</p>';
+  if(!out)return '<p class="muted">The school has not added payment details yet.</p>';
+  return out+'<p class="muted" style="margin-top:10px">Use '+E(p.adm_no)+' as the payment reference. The school records your payment once it arrives.</p>';
+}
+function zigLine(p){
+  if(!p.rate||!p.rate.zig_per_usd)return "";
+  var r=Number(p.rate.zig_per_usd);
+  return '<p>≈ ZiG '+(p.balance*r).toLocaleString(undefined,{maximumFractionDigits:2})+' <span class="muted">at ZiG '+r+' per US$1 ('+E(p.rate.term)+')</span></p>';
+}
+function marksTable(m){return '<div class="tw"><table style="min-width:0"><tr><th>Subject</th><th>Mark</th><th>Comment</th></tr>'+m.map(function(x){return '<tr><td>'+E(x.subject)+'</td><td>'+E(x.mark)+'</td><td>'+E(x.comment||"")+'</td></tr>'}).join("")+'</table></div>'}
+function cardsBlock(p){
+  if(p.results_held)return '<div class="card"><h2>Term reports</h2><p class="warn"><b>Pay up your school fees to view the results.</b></p><p class="muted">Your child’s report is ready. The balance owing is '+money(p.balance)+'. As soon as the fees are paid, the report appears here.</p></div>';
+  var l=p.report_cards||[];if(!l.length)return "";
+  return '<div class="card"><h2>Term reports</h2>'+l.map(function(c){return '<h3 style="margin-top:12px">'+E(c.term)+'</h3>'+marksTable(c.marks||[])+(c.comment?'<p style="margin-top:10px"><b>Teacher’s comment:</b> '+E(c.comment)+'</p>':'')+'<p class="muted">'+E(c.teacher_name||"")+'</p>'}).join("")+'</div>';
+}
+function rcTabV(){
+  var rows=S.stu.map(function(s){var c=S.cards.filter(function(x){return x.student_id===s.id&&x.term===S.term})[0];return '<tr><td>'+E(s.name)+'</td><td>'+(c?((S.rels||[]).indexOf(S.term)>-1?'Published':'Draft'):'No report yet')+'</td><td><button class="btn sm" data-a="rcopen" data-id="'+E(s.id)+'">'+(c?'Edit':'Write report')+'</button></td></tr>'}).join("");
+  return '<div class="card"><h2>Term reports for '+E(clsLabel(S.mem.grade,S.mem.stream))+'</h2><label for="rcterm">Term</label><div style="max-width:240px">'+termSel("rcterm")+'</div>'+(S.stu.length?'<div class="tw" style="margin-top:12px"><table><tr><th>Name</th><th>Status</th><th></th></tr>'+rows+'</table></div>':'<p class="muted" style="margin-top:12px">Register your students first.</p>')+'</div>';
+}
+function cardV(){
+  var s=S.stu.filter(function(x){return x.id===S.rcStu})[0];if(!s)return '<p>Student not found.</p>';
+  var c=S.cards.filter(function(x){return x.student_id===s.id&&x.term===S.term})[0];
+  var d=["English","Mathematics","Shona","Science","Social Studies","","",""],m=c?c.marks:[],rows="",i;
+  var n=Math.max(8,m.length+1);
+  for(i=0;i<n;i++){var x=m[i]||{subject:c?"":(d[i]||""),mark:"",comment:""};
+    rows+='<tr><td><input name="sub'+i+'" value="'+E(x.subject)+'" aria-label="Subject '+(i+1)+'" maxlength="40"></td><td style="width:90px"><input name="mk'+i+'" type="number" min="0" max="100" step="0.5" value="'+E(x.mark)+'" aria-label="Mark '+(i+1)+'"></td><td><input name="cm'+i+'" value="'+E(x.comment||"")+'" aria-label="Comment '+(i+1)+'" maxlength="120"></td></tr>'}
+  return '<p class="noprint" style="margin-top:20px"><button class="btn alt sm" data-a="back">← Back</button></p><div class="card noprint"><h2>'+E(s.name)+' · '+E(S.term)+'</h2><form data-f="card"><input type="hidden" name="n" value="'+n+'"><div class="tw"><table><tr><th>Subject</th><th>Mark</th><th>Comment</th></tr>'+rows+'</table></div><label>Overall comment</label><textarea name="comment" maxlength="500">'+E(c&&c.comment||"")+'</textarea><button class="btn">Save report</button></form></div>'+
+  (c?'<div class="card rc"><h1>'+E(S.school.name)+'</h1><p class="muted">Term report · '+E(c.term)+'</p><p><b>'+E(s.name)+'</b> · '+E(s.cls||s.grade)+' · '+E(s.adm_no)+'</p>'+marksTable(c.marks||[])+(c.comment?'<p style="margin-top:10px"><b>Teacher’s comment:</b> '+E(c.comment)+'</p>':'')+'<p class="muted">'+E(c.teacher_name||"")+'</p></div><p class="noprint"><button class="btn" data-a="print">Print or save as PDF</button></p>':'');
+}
+function rateV(){
+  var last=S.rates[0];
+  return '<div class="card"><h2>Bank rate for the term</h2><p class="muted">Type the official bank rate: how many ZiG equal US$1. Parents then see their balance in ZiG too.</p>'+(last?'<p>Current rate: <b>ZiG '+Number(last.zig_per_usd)+' per US$1</b> <span class="muted">('+E(last.term)+')</span></p>':'')+'<form data-f="rate"><div class="row"><div><label for="rt">Term</label>'+termSel("rt").replace('<select id="rt">','<select id="rt" name="term">')+'</div><div><label>ZiG per US$1</label><input name="rate" type="number" min="0.0001" step="0.0001" required></div></div><button class="btn">Save rate</button></form></div><div class="card"><h2>Rate history</h2><div class="list">'+(S.rates.length?S.rates.map(function(r){return '<div><span>'+E(r.term)+'</span><span><b>ZiG '+Number(r.zig_per_usd)+'</b> <span class="muted">'+new Date(r.created_at).toLocaleDateString()+'</span></span></div>'}).join(""):'<p class="muted">No rate set yet.</p>')+'</div></div>';
+}
+function setV(){
+  var c=S.school;
+  return '<div class="card"><h2>Payment setup</h2><p class="muted">Parents see these details next to their child’s balance. You record each payment yourself when it arrives.</p><form data-f="set"><label>Paynow payment link</label><input name="pay" type="url" value="'+E(c.paynow_url||c.pay_url||"")+'" placeholder="https://"><div class="row"><div><label>EcoCash number</label><input name="eco" value="'+E(c.ecocash_number||"")+'" inputmode="tel" placeholder="0771234567"></div><div><label>EcoCash name shown to parents</label><input name="econame" value="'+E(c.ecocash_name||"")+'" maxlength="60"></div></div><button class="btn">Save</button></form></div>';
+}
+function rno(n){return "R"+String(n||0).padStart(5,"0")}
+function mine(){
+  if(!S.my.length)return "";
+  return '<div class="card"><h2>Your schools</h2><div class="list">'+S.my.map(function(x){return '<div><span><b>'+E(x.name)+'</b>'+(x.status!=="approved"?' <span class="muted">(awaiting approval)</span>':'')+'<br><span class="muted">'+E(x.town)+' · '+typeLabel(x.school_type)+'</span></span><button class="btn sm" data-a="mine" data-id="'+E(x.id)+'">Open</button></div>'}).join("")+'</div></div>';
+}
+function pending(){
+  if(!S.isPA)return "";
+  return plansV()+'<div class="card"><h2>Schools waiting for your approval ('+S.pend.length+')</h2><div class="list">'+(S.pend.length?S.pend.map(function(x){return '<div><span><b>'+E(x.name)+'</b><br><span class="muted">'+E(x.town)+' · '+new Date(x.created_at).toLocaleDateString()+'</span></span><span><button class="btn sm" data-a="appr" data-id="'+E(x.id)+'" data-y="1">Approve</button> <button class="btn alt sm" data-a="appr" data-id="'+E(x.id)+'" data-y="0">Reject</button></span></div>'}).join(""):'<p class="muted">Nothing waiting.</p>')+'</div></div>';
+}
+function receiptV(){
+  var p=S.pay.filter(function(x){return x.id===S.rid})[0];
+  if(!p)return '<p style="margin-top:20px">Receipt not found.</p>';
+  var s=S.stu.filter(function(x){return x.id===p.student_id})[0]||{};
+  var paidTo=S.pay.filter(function(x){return x.student_id===p.student_id&&x.created_at<=p.created_at}).reduce(function(t,x){return t+Number(x.amount)},0);
+  var arr=Math.max(0,(Number(s.total_fee!=null?s.total_fee:s.fee)||0)-paidTo),d=new Date(p.created_at).toLocaleDateString();
+  var txt="Receipt "+rno(p.receipt_no)+" from "+S.school.name+": received "+money(p.amount)+" for "+s.name+" on "+d+". Fees in arrear: "+money(arr)+".";
+  return '<p class="noprint" style="margin-top:20px"><button class="btn alt sm" data-a="back">← Back</button></p><div class="card rc"><h1>'+E(S.school.name)+'</h1><p class="muted">Official receipt</p><table style="min-width:0"><tr><td>Receipt no.</td><td><b>'+rno(p.receipt_no)+'</b></td></tr><tr><td>Date</td><td>'+d+'</td></tr><tr><td>Student</td><td>'+E(s.name)+' · '+E(s.cls||s.grade)+' · '+E(s.adm_no)+'</td></tr><tr><td>Amount paid</td><td><b>'+money(p.amount)+'</b> · '+E(p.method)+(p.reference?' · '+E(p.reference):'')+'</td></tr><tr><td>Fees in arrear</td><td><b>'+money(arr)+'</b></td></tr></table></div><p class="noprint"><button class="btn" data-a="print">Print or save as PDF</button> <a class="btn alt" target="_blank" rel="noopener" href="'+wa(s.guardian_phone||"",txt)+'">Send to parent on WhatsApp</a></p>';
+}
+function payTabV(){
+  return '<div class="card tw"><h2>Receipts</h2>'+(S.pay.length?'<table><tr><th>Receipt</th><th>Date</th><th>Student</th><th>Amount</th><th>Method</th><th></th></tr>'+S.pay.map(function(x){return '<tr><td>'+rno(x.receipt_no)+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td>'+E(stuName(x.student_id))+'</td><td>'+money(x.amount)+'</td><td>'+E(x.method)+'</td><td><button class="btn sm" data-a="rcpt" data-id="'+E(x.id)+'">View</button></td></tr>'}).join("")+'</table>':'<p class="muted">No payments recorded yet.</p>')+'</div>';
+}
+function classV(){
+  if(!isSec())return classVP();
+  var g=curGrp(),st=roster();
+  return '<div class="card"><h2>Add a student to '+E(g.subject)+' · '+E(clsLabel(g.grade,g.stream))+'</h2><p class="muted">If the student is already registered at the school, they are linked to your subject instead of being added twice.</p><form data-f="stu"><div class="row"><div><label>Full name</label><input name="name" required maxlength="80"></div></div><div class="row"><div><label>Parent or guardian name</label><input name="g" required maxlength="80"></div><div><label>Parent WhatsApp number</label><input name="ph" required inputmode="tel" placeholder="+263771234567"></div></div><button class="btn">Add student</button></form></div>'+
+  '<div class="card"><h2>Add the whole class</h2><p class="muted">Adds every student already registered in '+E(clsLabel(g.grade,g.stream))+' to '+E(g.subject)+'.</p><button class="btn alt" data-a="enrolall">Add all of '+E(clsLabel(g.grade,g.stream))+'</button></div>'+
+  '<div class="card tw"><h2>My students ('+st.length+')</h2>'+(st.length>8?searchBar(false):'')+(st.length?'<table><tr><th>Adm.</th><th>Name</th><th>Parent WhatsApp</th><th></th></tr>'+st.filter(matchStu).map(function(s){return '<tr><td>'+E(s.adm_no)+'</td><td><button class="btn link" data-a="open" data-id="'+E(s.id)+'">'+E(s.name)+'</button></td><td>'+E(s.guardian_phone)+warnTag(s)+'</td><td><button class="btn alt sm" data-a="unenrol" data-id="'+E(s.id)+'">Remove</button></td></tr>'}).join("")+'</table><p class="muted" style="margin-top:10px">Tap a student’s name to report an issue or correct their details.</p>':'<p class="muted">No students yet.</p>')+'</div>';
+}
+function attSumV(){
+  if(!isSec())return attSumVP();
+  var by={};S.attAll.forEach(function(x){var k=x.subject+"|"+x.grade;var o=by[k]=by[k]||{s:x.subject,g:x.grade,p:0,a:0,l:0};if(x.status==="present")o.p++;else if(x.status==="absent")o.a++;else o.l++});
+  var ks=Object.keys(by).sort();
+  return '<div class="card tw"><h2>Attendance today</h2>'+(ks.length?'<table><tr><th>Subject</th><th>Class</th><th>Present</th><th>Absent</th><th>Late</th></tr>'+ks.map(function(k){var x=by[k];return '<tr><td>'+E(x.s)+'</td><td>'+E(x.g)+'</td><td>'+x.p+'</td><td>'+x.a+'</td><td>'+x.l+'</td></tr>'}).join("")+'</table>':'<p class="muted">No registers taken yet today.</p>')+'</div>';
+}
+function attV(){
+  var st=roster(),sec=isSec(),g=sec?curGrp():null;
+  if(!st.length)return '<div class="card"><p class="muted">'+(sec?'Add the students who take your subject first, in the My students tab, then take the register here.':'Register your students first, then take the daily register here.')+'</p></div>';
+  var rows=st.map(function(s){var cur=S.att[s.id]||"present";return '<tr><td>'+E(s.name)+'</td>'+["present","absent","late"].map(function(k){return '<td><label class="chk" style="margin:0"><input type="radio" name="s_'+E(s.id)+'" value="'+k+'"'+(cur===k?' checked':'')+'> '+k.charAt(0).toUpperCase()+k.slice(1)+'</label></td>'}).join("")+'</tr>'}).join("");
+  var abs=st.filter(function(s){return S.att[s.id]==="absent"}).map(function(s){return '<div><span><b>'+E(s.name)+'</b> was absent</span><a class="btn sm" target="_blank" rel="noopener" href="'+wa(s.guardian_phone,"Hello "+s.guardian_name+", "+s.name+" was absent"+(sec?" from "+g.subject+" lessons":" from school")+" on "+S.attDate+". – "+S.school.name)+'">Tell parent on WhatsApp</a></div>'}).join("");
+  return '<div class="card"><h2>Register for '+E(sec?g.subject+" · "+clsLabel(g.grade,g.stream):clsLabel(S.mem.grade,S.mem.stream))+'</h2><label for="attd">Date</label><input id="attd" type="date" value="'+S.attDate+'" max="'+today()+'" style="max-width:220px"><form data-f="att"><div class="tw"><table><tr><th>Name</th><th colspan="3">Status</th></tr>'+rows+'</table></div><button class="btn">Save register</button></form></div>'+(abs?'<div class="card"><h2>Absent on '+E(S.attDate)+'</h2><div class="list">'+abs+'</div></div>':'');
+}
+function marksV(){
+  var st=roster(),g=curGrp(),mm={};
+  S.smarks.forEach(function(x){if(x.subject===g.subject&&x.term===S.term)mm[x.student_id]=x});
+  var rows=st.map(function(s){var x=mm[s.id]||{};return '<tr><td>'+E(s.name)+'</td><td style="width:110px"><input name="mk_'+E(s.id)+'" type="number" min="0" max="100" step="0.5" value="'+E(x.mark==null?"":x.mark)+'" aria-label="Mark for '+E(s.name)+'"></td><td><input name="cm_'+E(s.id)+'" value="'+E(x.comment||"")+'" maxlength="120" aria-label="Comment for '+E(s.name)+'"></td></tr>'}).join("");
+  return '<div class="card"><h2>Marks: '+E(g.subject)+' · '+E(clsLabel(g.grade,g.stream))+'</h2><label for="rcterm">Term</label><div style="max-width:240px">'+termSel("rcterm")+'</div>'+(st.length?'<form data-f="marks"><div class="tw" style="margin-top:12px"><table><tr><th>Name</th><th>Mark out of 100</th><th>Comment</th></tr>'+rows+'</table></div><button class="btn">Save marks</button></form><p class="muted" style="margin-top:10px">Leave a mark blank if the student did not sit the test. The headmaster compiles every subject into one report.</p>':'<p class="muted" style="margin-top:12px">Add your students first.</p>')+'</div>';
+}
+function relCard(){
+  var rel=(S.rels||[]).indexOf(S.term)>-1,head=S.mem.role==="admin",owe=S.hold!=null?S.stu.filter(function(x){return Number(x.balance)>S.hold}).length:0;
+  return '<div class="card"><h2>Publish results</h2><p class="muted">Parents see no report until the headmaster publishes. Publishing shows the reports of the whole school at once.</p><label for="rcterm">Term</label><div style="max-width:240px">'+termSel("rcterm")+'</div><p style="margin-top:12px"><b>'+E(S.term)+':</b> '+(rel?'<b style="color:#1a7f4b">Published</b>':'Not published yet')+'</p>'+
+  (head?(rel?'<button class="btn alt" data-a="unpub">Hide the results again</button>':'<button class="btn" data-a="pubres">Publish the '+E(S.term)+' results</button>')+
+  '<form data-f="hold" style="margin-top:18px"><label>Do not show results to parents who owe more than (US$)</label><input name="hold" type="number" min="0" step="0.01" value="'+(S.hold!=null?S.hold:"")+'" placeholder="Leave empty to show results to everyone" style="max-width:300px"><button class="btn alt sm">Save</button></form>'+
+  (S.hold!=null?'<p class="muted" style="margin-top:8px">'+owe+' students owe more than '+money(S.hold)+'. Their parents see “Pay up your school fees to view the results.” The report appears as soon as the balance is '+money(S.hold)+' or less.</p>':'<p class="muted" style="margin-top:8px">Type 0 to hold the results of everyone who owes anything.</p>'):'<p class="muted">Only the headmaster can publish results.</p>')+'</div>';
+}
+function cmpTabV(){
+  var sec=isSec();
+  var rows=S.stu.map(function(s){
+    var c=S.rcAll.filter(function(x){return x.student_id===s.id})[0],n;
+    if(sec)n=S.smarks.filter(function(x){return x.student_id===s.id}).length+" subjects";
+    else n=c&&(c.marks||[]).length?c.marks.length+" subjects":"No report yet";
+    return '<tr><td>'+E(s.name)+'</td><td>'+E(s.cls||s.grade)+'</td><td>'+n+'</td><td>'+(((S.rels||[]).indexOf(S.term)>-1)?'Published':'Not published')+(S.hold!=null&&Number(s.balance)>S.hold?'<br><span class="err">Held: owes '+money(s.balance)+'</span>':'')+'</td><td><button class="btn sm" data-a="cmpopen" data-id="'+E(s.id)+'">Open</button></td></tr>'}).join("");
+  return relCard()+'<div class="card"><h2>Term reports</h2><p class="muted">'+(sec?'Each subject teacher enters marks for their own subject. This page compiles them into one report per student.':'Class teachers write the reports. You can read, publish and print them here.')+'</p>'+(S.stu.length?'<div class="tw" style="margin-top:12px"><table><tr><th>Name</th><th>Class</th><th>Marks</th><th>Status</th><th></th></tr>'+rows+'</table></div>':'<p class="muted" style="margin-top:12px">No students yet.</p>')+'</div>';
+}
+function cmpCardV(){
+  var s=S.stu.filter(function(x){return x.id===S.cmpStu})[0];if(!s)return '<p>Student not found.</p>';
+  var c=S.rcAll.filter(function(x){return x.student_id===s.id})[0],sec=isSec();
+  var marks=sec?S.smarks.filter(function(x){return x.student_id===s.id}).sort(function(a,b){return a.subject>b.subject?1:-1}).map(function(x){return{subject:x.subject,mark:x.mark,comment:x.comment,by:x.teacher_name}}):(c?c.marks||[]:[]);
+  var avg=marks.length?(marks.reduce(function(t,x){return t+Number(x.mark)},0)/marks.length).toFixed(1):null;
+  var table=marks.length?'<div class="tw"><table style="min-width:0"><tr><th>Subject</th><th>Mark</th><th>Comment</th>'+(sec?'<th>Teacher</th>':'')+'</tr>'+marks.map(function(x){return '<tr><td>'+E(x.subject)+'</td><td>'+E(x.mark)+'</td><td>'+E(x.comment||"")+'</td>'+(sec?'<td>'+E(x.by||"")+'</td>':'')+'</tr>'}).join("")+'</table></div>'+(avg?'<p style="margin-top:8px"><b>Average:</b> '+avg+'%</p>':''):'<p class="muted">No marks yet for this term.</p>';
+  return '<p class="noprint" style="margin-top:20px"><button class="btn alt sm" data-a="back">← Back</button></p><div class="card rc"><h1>'+E(S.school.name)+'</h1><p class="muted">Term report · '+E(S.term)+'</p><p><b>'+E(s.name)+'</b> · '+E(s.cls||s.grade)+' · '+E(s.adm_no)+'</p>'+table+(c&&c.comment?'<p style="margin-top:10px"><b>Comment:</b> '+E(c.comment)+'</p>':'')+'</div>'+
+  '<div class="card noprint"><form data-f="cmp"><label>Overall comment</label><textarea name="comment" maxlength="500">'+E(c&&c.comment||"")+'</textarea>'+((sec||c)?'<button class="btn">Save</button>':'<p class="muted" style="margin-top:10px">The class teacher has not written this report yet.</p>')+'</form></div><p class="noprint"><button class="btn" data-a="print">Print or save as PDF</button></p>';
+}
+function mcSel(x){
+  if(S.mem.role!=="admin"||!x.grade)return E(clsLabel(x.grade,x.stream));
+  return '<select data-mc="'+E(x.user_id)+'" aria-label="Class of '+E(x.full_name||"teacher")+'" style="width:auto;display:inline-block">'+classOpts(cvalue(x.grade,x.stream),true)+'</select>';
+}
+function hmSel(x){
+  if(S.mem.role!=="admin")return x.home_grade?' · Class teacher of '+E(clsLabel(x.home_grade,x.home_stream)):'';
+  return '<br><span class="muted">Class teacher of</span> <select data-hm="'+E(x.user_id)+'" aria-label="Class run by '+E(x.full_name||"teacher")+'" style="width:auto;display:inline-block"><option value="">No class</option>'+classOpts(x.home_grade?cvalue(x.home_grade,x.home_stream):"",true,SEC)+'</select>';
+}
+function subjList(uid){var l=S.tas.filter(function(x){return x.user_id===uid});if(!l.length)return "No subjects yet";return l.map(function(x){return E(x.subject)+' · '+E(clsLabel(x.grade,x.stream))+' <button class="btn link" data-a="delsub" data-id="'+E(x.id)+'" aria-label="Remove '+E(x.subject)+' '+E(x.grade)+'">×</button>'}).join(", ")}
+function reqWhat(r){return r.role==="boarding"?"Boarding master":r.role==="bursar"?"School administrator":r.grade==="SUBJECT"?(r.teaches||[]).map(function(t){return E(t.subject)+' · '+E(clsLabel(t.grade,t.stream))}).join(", ")+(r.home_grade?' · <b>Class teacher of '+E(clsLabel(r.home_grade,r.home_stream))+'</b>':''):E(clsLabel(r.grade,r.stream))}
+function addSubV(){
+  var ts=S.mems.filter(function(x){return x.role==="teacher"&&x.grade==="SUBJECT"});
+  if(!ts.length)return "";
+  return '<div class="card"><h2>Add a subject for a teacher</h2><form data-f="addsub"><div class="row"><div><label>Teacher</label><select name="t">'+ts.map(function(x){return '<option value="'+E(x.user_id)+'">'+E(x.full_name||"Teacher")+'</option>'}).join("")+'</select></div><div><label>Subject</label><input name="subject" required maxlength="40"></div><div><label>Class</label><select name="grade">'+classOpts("",true,SEC)+'</select></div></div><button class="btn">Add</button></form></div>';
+}
+function grpBar(){
+  if(!S.groups.length)return '<div class="card"><p class="muted">The admin has not added any subjects for you yet.</p></div>';
+  var g=curGrp(),cur=g.subject+"|"+g.grade+"|"+(g.stream||"");
+  return '<div class="card"><label for="grp">Subject and class</label><select id="grp">'+S.groups.map(function(x){var k=x.subject+"|"+x.grade+"|"+(x.stream||"");return '<option value="'+E(k)+'"'+(k===cur?' selected':'')+'>'+E(x.subject)+' · '+E(clsLabel(x.grade,x.stream))+'</option>'}).join("")+'</select></div>';
+}
+function attSumVP(){
+  var by={};S.stu.forEach(function(s){var g=by[s.grade]=by[s.grade]||{n:0,p:0,a:0,l:0};g.n++;var t=S.att[s.id];if(t==="present")g.p++;else if(t==="absent")g.a++;else if(t==="late")g.l++});
+  var gs=GR.filter(function(g){return by[g]});
+  return '<div class="card tw"><h2>Attendance today</h2>'+(gs.length?'<table><tr><th>Grade</th><th>Pupils</th><th>Present</th><th>Absent</th><th>Late</th><th>Not marked</th></tr>'+gs.map(function(g){var x=by[g];return '<tr><td>'+g+'</td><td>'+x.n+'</td><td>'+x.p+'</td><td>'+x.a+'</td><td>'+x.l+'</td><td>'+(x.n-x.p-x.a-x.l)+'</td></tr>'}).join("")+'</table>':'<p class="muted">No students yet.</p>')+'</div>';
+}
+
+function head(){return '<header class="top"><div class="wrap"><span class="brand">Schoolwise'+(S.school?' · '+E(S.school.name):'')+'</span><span>'+'<a class="btn alt sm" href="index.html">Home</a> '+(S.user?'<button class="btn alt sm" data-a="out">Sign out</button>':'')+'</span></div></header>'}
+function findV(){
+  var q=S.q.toLowerCase(),l=S.schools.filter(function(x){return!q||(x.name+" "+x.town).toLowerCase().indexOf(q)>-1});
+  return '<h1 style="margin-top:24px">Find your school</h1><p class="muted">Search for your school, then log in as a parent or as school staff.</p>'+(S.loginHint&&!S.user?'<div class="card"><p><b>Step 1.</b> Find your school below and press Open.<br><b>Step 2.</b> Choose parent or staff and log in.</p></div>':'')+
+  '<div class="card"><label for="q">School name or town</label><input id="q" type="search" autocomplete="off" value="'+E(S.q)+'"><div class="list">'+
+  l.map(function(x){return '<div><span><b>'+E(x.name)+'</b><br><span class="muted">'+E(x.town)+' · <b>'+typeLabel(x.school_type)+'</b></span></span><button class="btn sm" data-a="pick" data-id="'+E(x.id)+'">Open</button></div>'}).join("")+'</div>'+
+  (l.length?'':'<p class="muted" style="margin-top:12px">No school found.</p>')+'</div>'+
+  papplyCard()+mine()+pending()+'<div class="card"><h2>New school?</h2><p class="muted">Register your school and become its admin.</p><button class="btn alt" data-a="newschool">Register your school</button></div>';
+}
+function schoolV(){return '<h1 style="margin-top:24px">'+E(S.school.name)+'</h1><p class="muted">'+E(S.school.town)+' · '+typeLabel(S.school.school_type)+'. Who are you?</p><div class="card"><button class="btn" data-a="parent">My child is at this school</button><button class="btn" data-a="applyhere">Apply to this school</button><button class="btn alt" data-a="staff">I am a teacher or admin</button></div>'}
+function libUrl(path){return SUPABASE_URL+"/storage/v1/object/public/library/"+String(path).split("/").map(encodeURIComponent).join("/")}
+function libSize(n){n=Number(n)||0;return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function libGrades(){
+  var m=S.mem;if(m.role!=="teacher")return SG();
+  if(!isSec())return [m.grade];
+  var l=[];S.groups.forEach(function(g){if(l.indexOf(g.grade)<0)l.push(g.grade)});return l;
+}
+function libV(){
+  var m=S.mem,office=m.role!=="teacher",gl=libGrades(),q=(S.lq||"").toLowerCase(),items=(S.lib||[]).filter(function(x){return !q||(x.title+" "+x.subject+" "+x.description).toLowerCase().indexOf(q)>-1});
+  var h='<div class="card"><h2>Add learning material</h2><p class="muted">Share notes, past papers, worksheets or videos with a class'+(office?' or the whole school':'')+'. Parents see them on their page, also during the holidays. Files up to 25 MB: PDF, Word, PowerPoint, Excel, pictures, audio or video. Or paste a link, for example a YouTube video.</p>'+
+  (gl.length?'<form data-f="libadd"><div class="row"><div><label>Title</label><input name="title" required maxlength="120"></div><div><label>Subject</label><input name="subject" maxlength="60" placeholder="For example Mathematics"></div></div><div class="row"><div><label>For</label><select name="grade">'+(office?'<option value="">The whole school</option>':'')+gl.map(function(g){return '<option>'+E(g)+'</option>'}).join("")+'</select></div><div><label>A file</label><input name="file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.mp3,.mp4,.m4a"></div></div><label>Or a link</label><input name="link" maxlength="500" placeholder="https://www.youtube.com/..."><label>Short description (optional)</label><input name="desc" maxlength="500"><button class="btn">Add to the eLibrary</button></form>':'<p class="muted">You have no class to share with yet.</p>')+'</div>';
+  h+='<div class="card tw"><h2>eLibrary ('+(S.lib||[]).length+')</h2>'+((S.lib||[]).length>5?'<label for="lq">Search</label><input id="lq" type="search" value="'+E(S.lq||"")+'" autocomplete="off">':'')+
+  (items.length?'<table style="margin-top:12px"><tr><th>Title</th><th>Subject</th><th>For</th><th>By</th><th></th></tr>'+items.map(function(x){
+    var own=x.uploaded_by===(S.user&&S.user.id),url=x.kind==="file"?libUrl(x.file_path):x.link_url;
+    return '<tr><td><b>'+E(x.title)+'</b>'+(x.description?'<br><span class="muted">'+E(x.description)+'</span>':'')+(x.kind==="file"?'<br><span class="muted">'+E(x.file_name||"")+' · '+libSize(x.file_size)+'</span>':'')+'</td><td>'+E(x.subject||"")+'</td><td>'+E(x.grade||"Whole school")+'</td><td>'+E(x.author_name||"")+'<br><span class="muted">'+new Date(x.created_at).toLocaleDateString()+'</span></td><td><a class="btn sm" target="_blank" rel="noopener" href="'+E(url)+'">Open</a>'+(own||office?' <button class="btn alt sm" data-a="dellib" data-id="'+E(x.id)+'">Delete</button>':'')+'</td></tr>'}).join("")+'</table>':'<p class="muted" style="margin-top:12px">'+((S.lib||[]).length?'Nothing matches your search.':'Nothing here yet. Add the first material above.')+'</p>')+'</div>';
+  return h;
+}
+function plibV(){
+  var p=S.par,items=p.library||[],subs=[],q=(S.plq||"").toLowerCase();
+  items.forEach(function(x){if(x.subject&&subs.indexOf(x.subject)<0)subs.push(x.subject)});subs.sort();
+  var list=items.filter(function(x){return (!S.plsub||x.subject===S.plsub)&&(!q||(x.title+" "+x.subject+" "+(x.description||"")).toLowerCase().indexOf(q)>-1)});
+  return '<p style="margin-top:20px"><button class="btn alt sm" data-a="plibback">← Back</button></p><h1>eLibrary</h1><p class="muted">Learning material for '+E(p.name)+' · '+E(p.grade)+' from the teachers of '+E(S.school.name)+'. You can open it at any time, also during the holidays.</p>'+
+  '<div class="card"><div class="row"><div><label for="plq">Search</label><input id="plq" type="search" value="'+E(S.plq||"")+'" autocomplete="off"></div>'+(subs.length?'<div><label for="plsub">Subject</label><select id="plsub"><option value="">All subjects</option>'+subs.map(function(x){return '<option'+(S.plsub===x?' selected':'')+'>'+E(x)+'</option>'}).join("")+'</select></div>':'')+'</div></div>'+
+  (list.length?list.map(function(x){var url=x.kind==="file"?libUrl(x.file_path):x.link_url;return '<div class="card"><h3>'+E(x.title)+'</h3><p class="muted">'+E(x.subject||"General")+' · '+E(x.grade||"Whole school")+' · '+new Date(x.created_at).toLocaleDateString()+(x.kind==="file"?' · '+E(x.file_name||"File"):' · Link')+'</p>'+(x.description?'<p>'+E(x.description)+'</p>':'')+'<a class="btn sm" target="_blank" rel="noopener" href="'+E(url)+'">'+(x.kind==="file"?'Open or download':'Open the link')+'</a></div>'}).join(""):'<div class="card"><p class="muted">'+(items.length?'Nothing matches your search.':'Your child’s teachers have not added anything yet. Please check again later.')+'</p></div>');
+}
+function parentV(){
+  if(S.par&&S.plib)return plibV();
+  if(!S.par)return '<h1 style="margin-top:24px">Parent login</h1><div class="card"><form data-f="parent"><label>Child’s admission number</label><input name="adm" required placeholder="A0001"><label>Last 4 digits of your WhatsApp number</label><input name="l4" required maxlength="4" inputmode="numeric"><button class="btn">View my child</button></form></div>';
+  var p=S.par,pay=S.school.pay_url,rp=p.reports||[];
+  return '<h1 style="margin-top:24px">'+E(p.name)+'</h1><p class="muted">'+E(p.grade)+' · Admission no. '+E(p.adm_no)+'</p>'+
+  (p.boarding?'<div class="card"><h2>Boarding</h2>'+(p.boarding.hostel?'<p><b>Hostel:</b> '+E(p.boarding.hostel)+(p.boarding.room?' · <b>Room:</b> '+E(p.boarding.room):'')+'</p>':'<p class="muted">A room has not been allocated yet.</p>')+'</div>':'')+
+  (rp.length?'<div class="card"><h2>Messages from the school</h2>'+rp.map(function(r){return '<p><b>'+E(r.kind)+'</b> · <span class="muted">'+new Date(r.created_at).toLocaleDateString()+'</span><br>'+E(r.message)+'</p>'}).join("")+'</div>':'')+
+  ((p.notices||[]).length?'<div class="card"><h2>Notices</h2>'+p.notices.map(function(n){return '<p><b>'+E(n.kind)+': '+E(n.title)+'</b>'+(n.event_date?' · <span class="muted">'+new Date(n.event_date).toLocaleDateString()+'</span>':'')+'<br>'+E(n.body)+'</p>'}).join("")+'</div>':'')+
+  (p.library?'<div class="card"><h2>eLibrary</h2><p class="muted">Notes, worksheets and videos from your child’s teachers. Open them at any time, also during the holidays.</p><button class="btn" data-a="plib">Open the eLibrary ('+p.library.length+')</button></div>':'')+
+  '<div class="card"><p class="muted">Balance owing</p><div class="big">'+money(p.balance)+'</div>'+zigLine(p)+'<p class="muted">Fees '+money(p.fee)+' · Paid '+money(p.paid)+'</p>'+
+  payBlock(p)+'</div>'+proofV()+
+  ((p.payments||[]).length?'<div class="card"><h2>Payments received</h2>'+p.payments.map(function(x){return '<p>'+rno(x.receipt_no)+' · '+money(x.amount)+' · <span class="muted">'+new Date(x.created_at).toLocaleDateString()+'</span></p>'}).join("")+'</div>':'')+cardsBlock(p)+'<div class="card"><h2>Assignments for '+E(p.grade)+'</h2>'+(p.assignments.length?p.assignments.map(function(a){return '<p><b>'+E(a.title)+'</b><br><span style="white-space:pre-wrap">'+E(a.body)+'</span><br><span class="muted">'+E(a.author_name)+' · '+new Date(a.created_at).toLocaleDateString()+'</span></p>'}).join(""):'<p class="muted">No assignments yet.</p>')+'</div>';
+}
+function authV(){
+  return '<h1 style="margin-top:24px">'+(S.authFor==="any"?(S.signup?'Create an account':'Log in'):S.authFor==="parent"?(S.signup?'Create a parent account':'Parent login'):(S.signup?'Create a staff account':'Staff login'))+'</h1><div class="card"><form data-f="auth"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password (8+ characters)</label><input name="pw" type="password" required minlength="8" autocomplete="'+(S.signup?'new-password':'current-password')+'"><button class="btn">'+(S.signup?'Create account':'Log in')+'</button><button type="button" class="btn alt" data-a="toggle">'+(S.signup?'I already have an account':'I need an account')+'</button></form>'+
+  (S.reg||S.authFor!=="staff"?'':'<p class="muted" style="margin-top:14px">New staff? Create an account, then choose your role (teacher, administrator or boarding master) and ask to join this school. The headmaster approves you.</p>')+'</div>';
+}
+function joinV(){
+  var as=S.joinAs||"teacher";
+  var pick='<h1 style="margin-top:24px">Join '+E(S.school.name)+'</h1><div class="card"><label for="joinas">I am joining as</label><select id="joinas"><option value="teacher"'+(as==="teacher"?" selected":"")+'>A teacher</option><option value="office"'+(as==="office"?" selected":"")+'>The school administrator (fees and accounts)</option><option value="boarding"'+(as==="boarding"?" selected":"")+'>The boarding master (hostels and rooms)</option></select></div>';
+  if(as==="office")return pick+'<div class="card"><p class="muted">The administrator looks after fees, receipts, expenses, applications and notices. The headmaster will approve your request.</p><form data-f="joinoffice"><label>Your full name</label><input name="name" required maxlength="60"><button class="btn">Send request</button></form></div>';
+  if(as==="boarding")return pick+'<div class="card"><p class="muted">The boarding master looks after hostels, rooms and who sleeps where. The headmaster will approve your request.</p><form data-f="joinboard"><label>Your full name</label><input name="name" required maxlength="60"><button class="btn">Send request</button></form></div>';
+  return pick+joinT();
+}
+function joinT(){
+  if(isSec()){
+    var rows="",i;
+    for(i=0;i<6;i++)rows+='<div class="row"><div><label>Subject '+(i+1)+(i?' (optional)':'')+'</label><input name="sub'+i+'" maxlength="40"'+(i?'':' required')+'></div><div><label>Class</label><select name="gr'+i+'"><option value="">Choose class</option>'+classOpts("",true,SEC)+'</select></div></div>';
+    return '<div class="card"><p class="muted">List every subject you teach and the class. Use a new line for each class. If you also run a class, say so at the bottom. The headmaster will approve your request.</p><form data-f="join"><label>Your full name</label><input name="name" required maxlength="60">'+rows+'<div class="row"><div><label for="hg">Are you a class teacher?</label><select name="hg" id="hg"><option value="">No, I only teach subjects</option>'+classOpts("",true,SEC)+'</select><p class="muted" style="margin-top:6px">Choose the class you run if you have one. You will take its daily register and can report on its pupils.</p></div></div><button class="btn">Send request</button></form></div>';
+  }
+  return '<div class="card"><p class="muted">The headmaster will approve your request.</p><form data-f="join"><label>Your full name</label><input name="name" required maxlength="60"><label>Class you teach</label><select name="grade">'+classOpts("",true)+'</select><button class="btn">Send request</button></form></div>';
+}
+function pendingV(){return '<h1 style="margin-top:24px">Waiting for approval</h1><div class="card"><p>Your request to join '+E(S.school.name)+' has been sent. The headmaster needs to approve it. Log in again later.</p><button class="btn" data-a="staff">Check again</button></div>'}
+function regV(){return '<h1 style="margin-top:24px">Register your school</h1><div class="card"><form data-f="reg"><label>School name</label><input name="name" required maxlength="80"><label>Type of school</label><select name="type"><option value="primary">Primary school</option><option value="secondary">Secondary school</option></select><div class="row"><div><label>Town or city</label><input name="town" required maxlength="60"></div><div><label>Your name (headmaster)</label><input name="who" required maxlength="60"></div></div><label>Online payment link (optional)</label><input name="pay" type="url" placeholder="https://"><button class="btn">Register school</button></form></div>'}
+function repList(list,withName){
+  if(!list.length)return '<p class="muted">Nothing reported yet.</p>';
+  return '<div class="list">'+list.map(function(r){var s=S.stu.filter(function(x){return x.id===r.student_id})[0];
+    var link=s&&S.mem.role==="teacher"&&r.notify_parent?' <a class="btn sm" target="_blank" rel="noopener" href="'+wa(s.guardian_phone,"Message from "+S.school.name+": "+r.message)+'">Send to parent on WhatsApp</a>':'';
+    return '<div style="align-items:flex-start"><span>'+(r.urgent?'<span class="tag">URGENT</span>':'')+'<b>'+E(r.kind)+'</b>'+(withName?' · '+E(stuName(r.student_id)):'')+' <span class="muted">'+E(r.grade)+'</span><br>'+E(r.message)+'<br><span class="muted">'+E(r.reporter_name||"")+' · '+new Date(r.created_at).toLocaleString()+'</span></span><span style="white-space:nowrap">'+link+'</span></div>'}).join("")+'</div>';
+}
+function stuWarn(s){var w=[],ph=String(s.guardian_phone||"").replace(/\D/g,"");
+  if(!String(s.guardian_name||"").trim())w.push("Parent name is missing");
+  if(!ph)w.push("Parent WhatsApp number is missing");else if(ph.length<9)w.push("Parent number looks too short");
+  if(s.boarding&&!s.gender)w.push("Gender is missing (needed for a room)");
+  return w}
+function warnTag(s){var w=stuWarn(s);return w.length?'<br><span class="err">'+E(w.join(" · "))+'</span>':''}
+function studV(){
+  var s=S.stu.filter(function(x){return x.id===S.sel})[0];if(!s)return '<p>Student not found.</p>';
+  var teach=S.mem.role==="teacher",mine=S.reps.filter(function(r){return r.student_id===s.id});
+  var wn=stuWarn(s),officeE=S.mem.role!=="teacher",canEdit=officeE||mineClass(s);
+  return '<p style="margin-top:20px"><button class="btn alt sm" data-a="back">← Back</button></p><h1>'+E(s.name)+'</h1><p class="muted">'+E(s.cls||s.grade)+' · Admission no. '+E(s.adm_no)+(s.boarding?' · Boarding':' · Day')+'</p>'+
+  (wn.length?'<div class="card" style="border-color:#c0392b"><p class="err"><b>Please correct:</b> '+wn.map(E).join(" · ")+'</p><p class="muted">'+(canEdit?'Ask the parent or the class teacher, then fix it under Edit details below.':'Please tell the class teacher or the school office so they can correct it.')+(wn.join().indexOf("number")>-1?' Without a number the parent cannot log in or get fee reminders.':'')+'</p></div>':'')+
+  '<div class="card"><h2>Parent</h2><p>'+E(s.guardian_name)+' · '+E(s.guardian_phone)+'</p><a class="btn sm" target="_blank" rel="noopener" href="'+wa(s.guardian_phone,"Hello "+s.guardian_name+", this is "+S.school.name+" about "+s.name+".")+'">Open WhatsApp chat</a></div>'+
+  (teach&&(!isSec()||mineClass(s))?'<div class="card"><h2>Report an issue</h2><form data-f="rep"><div class="row"><div><label>What is it about?</label><select name="kind">'+opts(KINDS)+'</select></div></div><label>Message</label><textarea name="msg" required maxlength="500">'+E(s.name)+' is absent today.</textarea><label class="chk"><input type="checkbox" name="urgent"> Urgent: tell the headmaster now</label><label class="chk"><input type="checkbox" name="notify" checked> Show this to the parent</label><button class="btn">Save report</button></form><p class="muted" style="margin-top:10px">After saving, press Send to parent on WhatsApp beside it.</p></div>':'')+
+  '<div class="card"><h2>Reports</h2>'+repList(mine,false)+'</div>'+
+  (canEdit?'<div class="card"><h2>Edit details</h2><p class="muted">Correct a spelling, or save a new number if the parent has changed it.</p><form data-f="stuedit"><label>Full name</label><input name="name" required maxlength="80" value="'+E(s.name)+'"><div class="row"><div><label>Parent or guardian name</label><input name="g" maxlength="80" value="'+E(s.guardian_name)+'"></div><div><label>Parent WhatsApp number</label><input name="ph" inputmode="tel" placeholder="+263771234567" value="'+E(s.guardian_phone)+'"></div></div><div class="row"><div><label>Gender</label><select name="gender"><option value="">Not set</option><option value="M"'+(s.gender==="M"?" selected":"")+'>Male</option><option value="F"'+(s.gender==="F"?" selected":"")+'>Female</option></select></div>'+(officeE?'<div><label>Class</label><select name="grade">'+opts(SG(),s.grade)+'</select></div>'+(strOf(s.grade).length?'<div><label>Stream</label><select name="stream"><option value="">No stream yet</option>'+strOf(s.grade).map(function(z){return '<option'+(z.name===s.stream?' selected':'')+'>'+E(z.name)+'</option>'}).join("")+'</select></div>':'')+'<div><label>Day or boarding</label><select name="boarding"><option value="0">Day</option><option value="1"'+(s.boarding?" selected":"")+'>Boarding</option></select></div>':'')+'</div>'+(officeE?'<p class="muted">Changing the class also changes the fee to that class’s fee.</p>':'')+'<button class="btn">Save details</button></form></div>':'');
+}
+function asgBlock(){
+  var g=isSec()?curGrp():null,label=g?g.subject+" · "+clsLabel(g.grade,g.stream):clsLabel(S.mem.grade,S.mem.stream);
+  var list=g?S.asg.filter(function(a){return a.grade===g.grade&&a.subject===g.subject&&(!g.stream||!a.stream||a.stream===g.stream)}):S.asg;
+  return '<div class="card"><h2>New assignment for '+E(label)+'</h2><form data-f="asg"><label>Title</label><input name="title" required maxlength="80"><label>Instructions</label><textarea name="body" required maxlength="1000"></textarea><button class="btn">Post to parents</button></form><p class="muted" style="margin-top:10px">After posting, press Send on WhatsApp beside it and choose the class group.</p></div>'+
+  '<div class="card"><h2>Assignments</h2><div class="list">'+(list.length?list.map(function(a){var t=a.title+" ("+(a.subject?a.subject+", ":"")+a.grade+")\n"+a.body+"\n– "+(a.author_name||"")+", "+S.school.name;return '<div style="align-items:flex-start"><span><b>'+E(a.title)+'</b><br><span style="white-space:pre-wrap">'+E(a.body)+'</span></span><span style="white-space:nowrap"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">Send on WhatsApp</a> <button class="btn alt sm" data-a="delasg" data-id="'+E(a.id)+'">Delete</button></span></div>'}).join(""):'<p class="muted">No assignments yet.</p>')+'</div></div>';
+}
+function hattV(){
+  var st=homeRoster(),lab=homeLabel();
+  if(!st.length)return '<div class="card"><h2>Class register for '+E(lab)+'</h2><p class="muted">There are no pupils in '+E(lab)+' yet. Ask the school office to register them, or add them in the My class tab.</p></div>';
+  var rows=st.map(function(s){var cur=S.attH[s.id]||"present";return '<tr><td>'+E(s.name)+'</td>'+["present","absent","late"].map(function(k){return '<td><label class="chk" style="margin:0"><input type="radio" name="s_'+E(s.id)+'" value="'+k+'"'+(cur===k?' checked':'')+'> '+k.charAt(0).toUpperCase()+k.slice(1)+'</label></td>'}).join("")+'<td><button type="button" class="btn alt sm" data-a="open" data-id="'+E(s.id)+'">Report</button></td></tr>'}).join("");
+  var abs=st.filter(function(s){return S.attH[s.id]==="absent"}).map(function(s){return '<div><span><b>'+E(s.name)+'</b> was absent</span><a class="btn sm" target="_blank" rel="noopener" href="'+wa(s.guardian_phone,"Hello "+s.guardian_name+", "+s.name+" was absent from school on "+S.attDate+". – "+S.school.name)+'">Tell parent on WhatsApp</a></div>'}).join("");
+  return '<div class="card"><h2>Class register for '+E(lab)+'</h2><p class="muted">You are the class teacher. This is the daily register for the whole class. Subject registers are in Today’s register.</p><label for="attd">Date</label><input id="attd" type="date" value="'+S.attDate+'" max="'+today()+'" style="max-width:220px"><form data-f="hatt"><div class="tw"><table><tr><th>Name</th><th colspan="3">Status</th><th></th></tr>'+rows+'</table></div><button class="btn">Save class register</button></form></div>'+(abs?'<div class="card"><h2>Absent on '+E(S.attDate)+'</h2><div class="list">'+abs+'</div></div>':'');
+}
+function hclsV(){
+  var st=homeRoster(),lab=homeLabel();
+  return '<div class="card"><h2>Register a pupil in '+E(lab)+'</h2><form data-f="hstu"><div class="row"><div><label>Full name</label><input name="name" required maxlength="80"></div><div><label>Day or boarding</label><select name="boarding"><option value="0">Day</option><option value="1">Boarding</option></select></div></div><div class="row"><div><label>Parent or guardian name</label><input name="g" required maxlength="80"></div><div><label>Parent WhatsApp number</label><input name="ph" required inputmode="tel" placeholder="+263771234567"></div></div><button class="btn">Add pupil</button></form></div>'+
+  '<div class="card tw"><h2>'+E(lab)+' ('+st.length+')</h2>'+(st.length>8?searchBar(false):'')+(st.length?'<table><tr><th>Adm.</th><th>Name</th><th>Parent WhatsApp</th><th></th></tr>'+st.filter(matchStu).map(function(s){return '<tr><td>'+E(s.adm_no)+'</td><td><button class="btn link" data-a="open" data-id="'+E(s.id)+'">'+E(s.name)+'</button></td><td>'+E(s.guardian_phone)+warnTag(s)+'</td><td><button class="btn alt sm" data-a="open" data-id="'+E(s.id)+'">Report</button></td></tr>'}).join("")+'</table><p class="muted" style="margin-top:10px">Press Report to tell the headmaster, or the parent, about a pupil. Tap a name to correct their details.</p>':'<p class="muted">No pupils yet.</p>')+'</div>';
+}
+function classVP(){
+  return '<div class="card"><h2>Register a student in '+E(clsLabel(S.mem.grade,S.mem.stream))+'</h2><form data-f="stu"><div class="row"><div><label>Full name</label><input name="name" required maxlength="80"></div><div><label>Day or boarding</label><select name="boarding"><option value="0">Day</option><option value="1">Boarding</option></select></div></div><div class="row"><div><label>Parent or guardian name</label><input name="g" required maxlength="80"></div><div><label>Parent WhatsApp number</label><input name="ph" required inputmode="tel" placeholder="+263771234567"></div></div><button class="btn">Add student</button></form></div>'+
+  '<div class="card tw"><h2>My class ('+S.stu.length+')</h2>'+(S.stu.length>8?searchBar(false):'')+(S.stu.length?'<table><tr><th>Adm.</th><th>Name</th><th>Parent WhatsApp</th></tr>'+S.stu.filter(matchStu).map(function(s){return '<tr><td>'+E(s.adm_no)+'</td><td><button class="btn link" data-a="open" data-id="'+E(s.id)+'">'+E(s.name)+'</button></td><td>'+E(s.guardian_phone)+warnTag(s)+'</td></tr>'}).join("")+'</table><p class="muted" style="margin-top:10px">Tap a student’s name to report an issue or correct their details.</p>':'<p class="muted">No students yet.</p>')+'</div>';
+}
+var PSTAT={pending:"Waiting for the school office to check it",accepted:"Accepted. Thank you",resend:"Please send it again",rejected:"Not accepted. Please contact the school office"};
+function proofV(){
+  var p=S.par,rows=p.proofs||[];
+  return '<div class="card"><h2>I have paid</h2><p class="warn">Please upload your proof of payment here after every payment. Without a proof of payment, your fees may not be recorded.</p><p class="muted">'+E(p.name)+' · Admission no. '+E(p.adm_no)+'</p><form data-f="proof"><div class="row"><div><label>Amount you paid (US$)</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div><label>How did you pay?</label><select name="method"><option>EcoCash</option><option>Paynow</option><option>Bank</option><option>Agent</option><option>Other</option></select></div></div><div class="row"><div><label>Transaction or reference code</label><input name="ref" maxlength="60" placeholder="From the payment message"></div><div><label>Date you paid</label><input name="date" type="date" value="'+today()+'" max="'+today()+'"></div></div><label>Picture of the proof (screenshot or photo)</label><input name="file" type="file" accept="image/*" required><label>Note (optional)</label><input name="note" maxlength="200" placeholder="For example: sent by my uncle from his number"><button class="btn">Upload proof</button></form>'+
+  (rows.length?'<h3 style="margin-top:18px">Your proofs</h3><div class="list">'+rows.map(function(x){return '<div style="align-items:flex-start"><span><b>'+money(x.amount)+'</b> · '+E(x.method)+' · <span class="muted">'+new Date(x.paid_on).toLocaleDateString()+'</span><br>'+E(PSTAT[x.status]||x.status)+(x.staff_note?'<br><span class="muted">'+E(x.staff_note)+'</span>':'')+'</span></div>'}).join("")+'</div>':'')+'</div>';
+}
+function shrinkImage(file){
+  return new Promise(function(res){
+    if(!/^image\//.test(file.type)){res(file);return}
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){var k=Math.min(1,1600/Math.max(img.width,img.height)),cv=document.createElement("canvas");cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);cv.toBlob(function(b){res(b||file)},"image/jpeg",0.82)};
+    img.onerror=function(){URL.revokeObjectURL(url);res(file)};
+    img.src=url;
+  });
+}
+function pstu(id){return S.stu.concat(S.left||[]).filter(function(x){return x.id===id})[0]||{name:"Student",grade:"",adm_no:"",guardian_name:"",guardian_phone:""}}
+function proofCard(p,done){
+  var st=pstu(p.student_id),img=(S.proofImg||{})[p.id];
+  var msg="Hello "+st.guardian_name+", this is "+S.school.name+". We could not confirm your payment of "+money(p.amount)+" for "+st.name+" ("+st.adm_no+"). "+(p.staff_note||"")+" Please upload a clear proof of payment again here: "+location.origin+location.pathname+"#school="+S.school.id;
+  return '<div class="card"><h3>'+E(st.name)+' <span class="muted">· '+E(st.cls||st.grade)+' · '+E(st.adm_no)+'</span></h3><p>Says they paid <b>'+money(p.amount)+'</b> by '+E(p.method)+' on '+new Date(p.paid_on).toLocaleDateString()+(p.reference?' · reference <b>'+E(p.reference)+'</b>':'')+'</p>'+(p.note?'<p class="muted">Note: '+E(p.note)+'</p>':'')+'<p class="muted">Parent: '+E(st.guardian_name)+' · '+E(st.guardian_phone)+' · sent '+new Date(p.created_at).toLocaleString()+'</p>'+
+  '<button class="btn alt sm" data-a="viewproof" data-id="'+E(p.id)+'">'+(img?'Hide picture':'View picture')+'</button>'+(img?'<p style="margin-top:10px"><img src="'+E(img)+'" alt="Proof of payment" style="max-width:100%;max-height:520px;border-radius:8px;border:1px solid var(--line)"></p>':'')+
+  (done?'<p style="margin-top:10px"><b>'+E(PSTAT[p.status]||p.status).replace("Please send it again","Asked to send again")+'</b>'+(p.staff_note?' · '+E(p.staff_note):'')+'</p>'+(p.status==="resend"?'<a class="btn sm" target="_blank" rel="noopener" href="'+wa(st.guardian_phone,msg)+'">Send on WhatsApp</a> <button class="btn sm" data-a="proofok" data-id="'+E(p.id)+'">Accept anyway</button>':''):
+  '<div style="margin-top:10px"><button class="btn sm" data-a="proofok" data-id="'+E(p.id)+'">Accept</button> <button class="btn alt sm" data-a="proofre" data-id="'+E(p.id)+'">Ask to resend</button> <button class="btn alt sm" data-a="proofno" data-id="'+E(p.id)+'">Reject</button></div>')+'</div>';
+}
+function proofsTabV(){
+  var all=S.proofs||[],pend=all.filter(function(x){return x.status==="pending"}),done=all.filter(function(x){return x.status!=="pending"}).slice(0,30);
+  return '<div class="card"><h2>Payment proofs</h2><p class="warn">Before you accept, check each picture against your bank or EcoCash statement. Accepting records the payment and creates a numbered receipt.</p><p class="muted">Press Ask to resend if the picture is unclear or the money has not arrived. Press Send on WhatsApp afterwards to tell the parent. The same transaction reference cannot be accepted twice.</p></div>'+
+  (pend.length?pend.map(function(x){return proofCard(x,false)}).join(""):'<div class="card"><p class="muted">No proofs are waiting.</p></div>')+
+  (done.length?'<h2 style="margin-top:24px">Already handled</h2>'+done.map(function(x){return proofCard(x,true)}).join(""):'');
+}
+function matchStu(x){
+  var q=(S.sq||"").trim().toLowerCase(),d=q.replace(/\D/g,"");
+  if(!clsMatch(x,S.sg))return false;
+  if(!q)return true;
+  return String(x.name||"").toLowerCase().indexOf(q)>-1||String(x.adm_no||"").toLowerCase().indexOf(q)>-1||String(x.guardian_name||"").toLowerCase().indexOf(q)>-1||(d.length>=3&&String(x.guardian_phone||"").replace(/\D/g,"").indexOf(d)>-1);
+}
+function searchBar(withGrade){
+  return '<div class="row noprint"><div><label for="sq">Search by name, admission number or parent’s number</label><input id="sq" type="search" value="'+E(S.sq||"")+'" placeholder="For example Tendai, A0012 or 0771234567" autocomplete="off"></div>'+(withGrade?'<div><label for="sg">Class</label><select id="sg"><option value="">All classes</option>'+classOpts(S.sg,true)+'</select></div>':'')+'</div>';
+}
+function strV(){
+  var head=S.mem.role==="admin",mode=S.school.stream_mode||"office",h="";
+  h+='<div class="card"><h2>Streams</h2><p class="muted">Some classes are split into streams, for example Grade 1A to 1D, Form 2 Blue, or Form 5 Arts, Commercials and Sciences. '+(head?'You decide how many streams each class has and what they are called.':'The headmaster sets up the streams. You can place pupils in them.')+'</p><label for="smode">Who places pupils in streams?</label><select id="smode"'+(head?'':' disabled')+'><option value="office"'+(mode==="office"?" selected":"")+'>The school office places each pupil</option><option value="auto"'+(mode==="auto"?" selected":"")+'>Automatic: the stream with the fewest pupils</option></select><p class="muted" style="margin-top:8px">'+(mode==="auto"?'New pupils and pupils moved to a new class are placed automatically. Pupils promoted to a class that has a stream with the same name keep that name.':'New pupils wait below until the office places them. Pupils promoted to a class that has a stream with the same name keep that name.')+'</p></div>';
+  h+='<div class="card"><h2>Streams by class</h2>';
+  SG().forEach(function(g){
+    var ss=strOf(g),n=S.stu.filter(function(x){return x.grade===g}).length;
+    if(!head&&!ss.length&&!n)return;
+    h+='<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>'+E(g)+'</b> <span class="muted">· '+n+' pupil'+(n===1?'':'s')+'</span>';
+    h+=ss.length?'<div class="list" style="margin-top:6px">'+ss.map(function(x){var c=S.stu.filter(function(y){return y.grade===g&&y.stream===x.name}).length;return '<div><span><b>'+E(clsLabel(g,x.name))+'</b> <span class="muted">'+c+' pupil'+(c===1?'':'s')+'</span></span>'+(head?'<span><button class="btn alt sm" data-a="renstr" data-id="'+E(x.id)+'">Rename</button> <button class="btn alt sm" data-a="delstr" data-id="'+E(x.id)+'">Delete</button></span>':'')+'</div>'}).join("")+'</div>':'<p class="muted" style="margin:6px 0 0">One class, no streams.</p>';
+    if(head)h+='<form data-f="addstr" style="margin-top:8px"><input type="hidden" name="grade" value="'+E(g)+'"><div class="row"><div><label>Add streams (separate with commas)</label><input name="names" required maxlength="200" placeholder="'+(/^Form [56]$/.test(g)?'Arts, Commercials, Sciences':'A, B, C, D')+'"></div><div style="align-self:end"><button class="btn sm">Add</button></div></div></form>';
+    h+='</div>'});
+  h+='</div>';
+  var un=S.stu.filter(function(x){return strOf(x.grade).length&&!x.stream});
+  if(un.length)h+='<div class="card tw"><h2>Pupils waiting for a stream ('+un.length+')</h2><button class="btn" data-a="placeall">Place all '+un.length+' automatically</button><table style="margin-top:12px"><tr><th>Name</th><th>Class</th><th>Stream</th></tr>'+un.slice(0,100).map(function(x){return '<tr><td>'+E(x.name)+'</td><td>'+E(x.grade)+'</td><td><select data-ps="'+E(x.id)+'" aria-label="Stream for '+E(x.name)+'"><option value="">Choose</option>'+strOf(x.grade).map(function(z){return '<option>'+E(z.name)+'</option>'}).join("")+'</select></td></tr>'}).join("")+'</table>'+(un.length>100?'<p class="muted" style="margin-top:8px">Showing the first 100. Press Place all for the rest.</p>':'')+'</div>';
+  return h;
+}
+function stuTabV(){
+  var nw=S.stu.filter(function(x){return stuWarn(x).length}).length,base=S.swarn?S.stu.filter(function(x){return stuWarn(x).length}):S.stu,list=base.filter(matchStu),shown=list.slice(0,100);
+  return '<div class="card">'+searchBar(true)+(nw?'<label class="chk" style="margin-top:12px"><input type="checkbox" id="sw"'+(S.swarn?' checked':'')+'> Show only the '+nw+' students with missing details</label>':'')+'</div><div class="card tw"><h2>Students ('+(list.length===S.stu.length?S.stu.length:list.length+' of '+S.stu.length)+')</h2>'+
+  (shown.length?'<table><tr><th>Adm.</th><th>Name</th><th>Grade</th><th>Parent</th><th>Fees</th><th>Paid</th><th>Balance</th><th></th></tr>'+shown.map(function(s){return '<tr><td>'+E(s.adm_no)+'</td><td><button class="btn link" data-a="open" data-id="'+E(s.id)+'">'+E(s.name)+'</button></td><td>'+E(s.cls||s.grade)+(s.boarding?'<br><span class="muted">Boarding'+(s.hostel_id?' · '+hostName(s):'')+'</span>':'')+'</td><td>'+E(s.guardian_name)+'<br><span class="muted">'+E(s.guardian_phone)+'</span>'+warnTag(s)+'</td><td>'+money(s.total_fee!=null?s.total_fee:s.fee)+'</td><td>'+money(s.paid)+'</td><td>'+money(s.balance)+'</td><td><button class="btn sm" data-a="pay" data-id="'+E(s.id)+'">Record payment</button> <button class="btn alt sm" data-a="open" data-id="'+E(s.id)+'">Edit</button></td></tr>'}).join("")+'</table>'+(list.length>shown.length?'<p class="muted" style="margin-top:10px">Showing the first 100. Type in the search box to narrow the list.</p>':''):'<p class="muted">'+(S.stu.length?'No student matches your search.':'No students yet. Teachers register their classes, or use Import students.')+'</p>')+'</div>';
+}
+function hostName(s){var h=(S.hostels||[]).filter(function(x){return x.id===s.hostel_id})[0],r=(S.rooms||[]).filter(function(x){return x.id===s.room_id})[0];return h?E(h.name)+(r?' · '+E(r.label):''):''}
+function occOf(f,id){return S.stu.filter(function(x){return x[f]===id}).length}
+function slotOpts(s){
+  var o='<option value="">Not placed</option>';
+  (S.hostels||[]).filter(function(h){return h.gender===s.gender}).forEach(function(h){
+    if(h.mode==="open"){var n=occOf("hostel_id",h.id);o+='<option value="h:'+E(h.id)+'"'+(s.hostel_id===h.id?' selected':'')+'>'+E(h.name)+' ('+n+(h.capacity?'/'+h.capacity:'')+')</option>'}
+    else (S.rooms||[]).filter(function(r){return r.hostel_id===h.id}).forEach(function(r){var n=occOf("room_id",r.id);o+='<option value="r:'+E(r.id)+'"'+(s.room_id===r.id?' selected':'')+'>'+E(h.name)+' · '+E(r.label)+' ('+n+(r.beds?'/'+r.beds:'')+')</option>'})});
+  return o;
+}
+function allocV(){
+  var a=S.alloc;if(!a)return"";
+  var p=a.placed||[],nm=function(l){return l.map(function(x){return E(x.name)+' ('+E(x.grade)+')'}).join(", ")};
+  var h='<div class="card tw"><h2>Preview: '+p.length+' will get a room</h2>';
+  h+=p.length?'<table><tr><th>Name</th><th>Class</th><th>Hostel</th><th>Room</th></tr>'+p.slice(0,200).map(function(x){return '<tr><td>'+E(x.name)+'</td><td>'+E(x.grade)+'</td><td>'+E(x.hostel)+'</td><td>'+E(x.room||"—")+'</td></tr>'}).join("")+'</table>'+(p.length>200?'<p class="muted">Showing the first 200.</p>':''):'<p class="muted">Nobody needs a room right now.</p>';
+  if((a.full||[]).length)h+='<p style="margin-top:12px"><b>No space for '+a.full.length+':</b> '+nm(a.full)+'. Add rooms or a hostel, then preview again.</p>';
+  if((a.no_gender||[]).length)h+='<p style="margin-top:12px"><b>Gender missing for '+a.no_gender.length+':</b> '+nm(a.no_gender)+'. Set it in the Boarders tab.</p>';
+  if((a.waiting||[]).length)h+='<p style="margin-top:12px"><b>Waiting for a payment ('+a.waiting.length+'):</b> '+nm(a.waiting)+'.</p>';
+  if(a.released)h+='<p style="margin-top:12px">'+a.released+' day pupils or pupils who left give their bed back.</p>';
+  h+='<div style="margin-top:14px">'+((p.length||a.released)?'<button class="btn" data-a="alloapply">Confirm and give the rooms</button> ':'')+'<button class="btn alt" data-a="allocancel">Cancel</button></div></div>';
+  return h;
+}
+function brdV(){
+  var H=S.hostels||[],R=S.rooms||[],brd=S.stu.filter(function(x){return x.boarding}),placed=brd.filter(function(x){return x.hostel_id}).length,beds=0,unl=false;
+  H.forEach(function(h){if(h.mode==="open"){if(h.capacity)beds+=h.capacity;else unl=true}else R.filter(function(r){return r.hostel_id===h.id}).forEach(function(r){if(r.beds)beds+=r.beds;else unl=true})});
+  var h='<div class="card"><h2>Boarding</h2><p class="muted">'+brd.length+' boarders · '+placed+' have a room · '+(brd.length-placed)+' without a room · '+(unl?'some hostels have no bed limit':beds+' beds in total')+'</p></div>'+
+  '<div class="card"><h2>Give rooms to boarders</h2><p class="muted">Boarders are placed in the order the hostels and rooms were added: boys in boys’ hostels and girls in girls’ hostels. Pupils who already have a room keep it, so you can press this at the start of every term and for new pupils. You see the result first and nothing changes until you confirm. Pupils who joined through an application are placed automatically when you enrol them.</p><button class="btn" data-a="alloprev">Preview the allocation</button>'+
+  '<form data-f="brule" style="margin-top:18px"><label>Only give a room after the parent has paid at least this much of the fees (%). Use 0 for no rule.</label><input name="pct" type="number" min="0" max="100" value="'+E(S.bpct||0)+'" style="max-width:140px"><button class="btn alt">Save</button></form></div>'+allocV();
+  H.forEach(function(x){
+    var rs=R.filter(function(r){return r.hostel_id===x.id}),n=occOf("hostel_id",x.id);
+    h+='<div class="card"><h3>'+E(x.name)+'</h3><p class="muted">'+(x.gender==="M"?'Boys':'Girls')+' · '+(x.mode==="open"?'No rooms · '+n+(x.capacity?' of '+x.capacity:' (no limit)'):rs.length+' rooms · '+n+' boarders')+'</p>';
+    if(x.mode==="open")h+='<button class="btn alt sm" data-a="edithost" data-id="'+E(x.id)+'">Change capacity</button> ';
+    else{
+      h+=rs.length?'<div class="list">'+rs.map(function(r){var m=occOf("room_id",r.id);return '<div><span>'+E(r.label)+' · '+m+(r.beds?' of '+r.beds+' beds':' (no limit)')+'</span><span><button class="btn alt sm" data-a="editroom" data-id="'+E(r.id)+'">Beds</button> <button class="btn alt sm" data-a="delroom" data-id="'+E(r.id)+'">Delete</button></span></div>'}).join("")+'</div>':'<p class="muted">No rooms yet. Add them below.</p>';
+      h+='<form data-f="rooms" style="margin-top:12px"><input type="hidden" name="hid" value="'+E(x.id)+'"><div class="row"><div><label>Name</label><input name="prefix" value="Room" maxlength="20"></div><div><label>From number</label><input name="from" type="number" min="1" value="1" required></div><div><label>To number</label><input name="to" type="number" min="1" value="10" required></div><div><label>Beds in each (empty = no limit)</label><input name="beds" type="number" min="1" value="6"></div></div><button class="btn sm">Add rooms</button></form>';
+    }
+    h+=' <button class="btn alt sm" data-a="delhostel" data-id="'+E(x.id)+'" style="margin-top:10px">Delete hostel</button></div>';
+  });
+  h+='<div class="card"><h2>Add a hostel</h2><form data-f="hostel"><div class="row"><div><label>Hostel name</label><input name="name" required maxlength="60" placeholder="For example Mandela House"></div><div><label>For</label><select name="gender"><option value="M">Boys</option><option value="F">Girls</option></select></div></div><div class="row"><div><label>Has numbered rooms?</label><select name="mode"><option value="rooms">Yes, it has rooms</option><option value="open">No, just the hostel</option></select></div><div><label>If no rooms: how many pupils fit? (empty = no limit)</label><input name="cap" type="number" min="1"></div></div><button class="btn">Add hostel</button></form></div>';
+  return h;
+}
+function bstV(){
+  var bm=S.mem.role==="boarding",f=S.bf||"all",all=S.stu,brd=all.filter(function(x){return x.boarding});
+  var base=f==="day"?all.filter(function(x){return !x.boarding}):f==="np"?brd.filter(function(x){return x.gender&&!x.hostel_id}):f==="ng"?brd.filter(function(x){return !x.gender}):brd;
+  var list=base.filter(matchStu),shown=list.slice(0,100),fo=[["all","All boarders"],["np","Not yet placed"],["ng","Gender missing"]].concat(bm?[]:[["day","Day pupils (to make a boarder)"]]);
+  var h='<div class="card">'+searchBar(true)+'<label for="bf" style="margin-top:12px">Show</label><select id="bf" style="max-width:280px">'+fo.map(function(x){return '<option value="'+x[0]+'"'+(f===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join("")+'</select></div>';
+  h+='<div class="card tw"><h2>'+(f==="day"?'Day pupils':'Boarders')+' ('+list.length+')</h2>';
+  if(!shown.length)return h+'<p class="muted">Nobody matches.</p></div>';
+  h+='<table><tr><th>Adm.</th><th>Name</th><th>Class</th><th>Gender</th><th>'+(f==="day"?'':'Room')+'</th></tr>'+shown.map(function(s){
+    var gs='<select data-gd="'+E(s.id)+'" aria-label="Gender"><option value="">Not set</option><option value="M"'+(s.gender==="M"?' selected':'')+'>Male</option><option value="F"'+(s.gender==="F"?' selected':'')+'>Female</option></select>';
+    var last=!s.boarding?'<button class="btn sm" data-a="mkboard" data-id="'+E(s.id)+'">Make a boarder</button>':s.gender?'<select data-mv="'+E(s.id)+'" aria-label="Room">'+slotOpts(s)+'</select>':'<span class="muted">Set the gender first</span>';
+    return '<tr><td>'+E(s.adm_no)+'</td><td>'+E(s.name)+'</td><td>'+E(s.cls||s.grade)+'</td><td>'+gs+'</td><td>'+last+'</td></tr>'}).join("")+'</table>'+(list.length>shown.length?'<p class="muted" style="margin-top:10px">Showing the first 100. Type in the search box to narrow the list.</p>':'')+'</div>';
+  return h;
+}
+var TABPREM={rem:1,apps:1,exp:1,rate:1,set:1,brd:1,bst:1};
+var TABICON={str:"🧩",lib:"📚",proofs:"📸",stu:"👥",pay:"🧾",att:"✅",cmp:"📄",rem:"🔔",apps:"📨",fee:"💵",exp:"📒",notes:"📢",imp:"📥",promo:"🎓",brd:"🛏️",bst:"🧒",tea:"🧑‍🏫",rep:"⚠️",rate:"💱",set:"⚙️",cls:"👥",mk:"✏️",asg:"📝",rc:"📄",hatt:"✅",hcls:"🏫"};
+var EXPCAT=["Salaries","Utilities","Maintenance","Stationery","Sports","Transport","Food","Other"];
+function sum(l,k){return l.reduce(function(t,x){return t+(Number(x[k])||0)},0)}
+function expV(){
+  var m=S.expMonth||(S.expMonth=today().slice(0,7)),head=S.mem.role==="admin";
+  var list=(S.exp||[]).filter(function(x){return String(x.spent_on).slice(0,7)===m});
+  var spent=sum(list,"amount"),got=sum(S.pay.filter(function(p){return String(p.created_at).slice(0,7)===m}),"amount");
+  var cats={};list.forEach(function(x){cats[x.category]=(cats[x.category]||0)+Number(x.amount)});
+  return '<div class="card"><h2>Record an expense</h2><form data-f="exp"><div class="row"><div><label>Date</label><input name="date" type="date" value="'+today()+'" required></div><div><label>Category</label><select name="cat">'+opts(EXPCAT)+'</select></div></div><label>What was it for?</label><input name="desc" required maxlength="120"><div class="row"><div><label>Amount (US$)</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div><label>Paid to (optional)</label><input name="to" maxlength="80"></div></div><button class="btn">Save expense</button></form></div>'+
+  '<div class="card"><h2>Month summary</h2><label for="expmonth">Month</label><input id="expmonth" type="month" value="'+E(m)+'" style="max-width:220px"><div class="row" style="margin-top:12px"><div><p class="muted">Fees received</p><div class="big">'+money(got)+'</div></div><div><p class="muted">Expenses</p><div class="big">'+money(spent)+'</div></div><div><p class="muted">Left over</p><div class="big">'+money(got-spent)+'</div></div></div>'+
+  (Object.keys(cats).length?'<div class="list" style="margin-top:10px">'+Object.keys(cats).map(function(c){return '<div><span>'+E(c)+'</span><b>'+money(cats[c])+'</b></div>'}).join("")+'</div>':'')+'<button class="btn alt noprint" data-a="print">Print this month</button></div>'+
+  '<div class="card tw"><h2>Expenses in '+E(m)+' ('+list.length+')</h2>'+(list.length?'<table><tr><th>Date</th><th>Category</th><th>Details</th><th>Amount</th><th></th></tr>'+list.map(function(x){return '<tr><td>'+new Date(x.spent_on).toLocaleDateString()+'</td><td>'+E(x.category)+'</td><td>'+E(x.description)+(x.paid_to?'<br><span class="muted">'+E(x.paid_to)+'</span>':'')+'</td><td>'+money(x.amount)+'</td><td>'+(head?'<button class="btn alt sm noprint" data-a="delexp" data-id="'+E(x.id)+'">Delete</button>':'')+'</td></tr>'}).join("")+'</table>':'<p class="muted">No expenses this month.</p>')+'</div>';
+}
+function notesV(){
+  var grades=SG();
+  return '<div class="card"><h2>Post a notice</h2><p class="muted">Parents see notices when they log in. Press Send on WhatsApp beside a notice to share it in a parents’ group.</p><form data-f="note"><div class="row"><div><label>Type</label><select name="kind"><option>Sports</option><option>Event</option><option>Fees</option><option>General</option></select></div><div><label>Who is it for?</label><select name="grade"><option value="">Whole school</option>'+opts(grades)+'</select></div><div><label>Date (optional)</label><input name="date" type="date"></div></div><label>Title</label><input name="title" required maxlength="80"><label>Message</label><textarea name="body" required maxlength="800"></textarea><button class="btn">Post notice</button></form></div>'+
+  '<div class="card"><h2>Notices</h2><div class="list">'+((S.notes||[]).length?S.notes.map(function(n){var t=S.school.name+" – "+n.kind+": "+n.title+(n.event_date?" ("+new Date(n.event_date).toLocaleDateString()+")":"")+"\n"+n.body;return '<div style="align-items:flex-start"><span><b>'+E(n.kind)+': '+E(n.title)+'</b> <span class="muted">· '+E(n.grade||"Whole school")+'</span><br><span style="white-space:pre-wrap">'+E(n.body)+'</span></span><span style="white-space:nowrap"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">Send on WhatsApp</a> <button class="btn alt sm" data-a="delnote" data-id="'+E(n.id)+'">Delete</button></span></div>'}).join(""):'<p class="muted">No notices yet.</p>')+'</div></div>';
+}
+function splitCSV(t){
+  var first=t.split(/\r?\n/)[0]||"",d=first.indexOf("\t")>-1?"\t":(first.split(";").length>first.split(",").length?";":",");
+  var rows=[],row=[],cur="",q=false,i,c;
+  for(i=0;i<t.length;i++){c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;
+    else if(c===d){row.push(cur);cur=""}
+    else if(c==="\n"){row.push(cur);rows.push(row);row=[];cur=""}
+    else if(c!=="\r")cur+=c}
+  row.push(cur);rows.push(row);
+  return rows.filter(function(r){return r.some(function(x){return x.trim()})});
+}
+function normGrade(v){
+  var t=String(v||"").toLowerCase().replace(/[^a-z0-9]/g,""),list=SG(),i,m;
+  for(i=0;i<list.length;i++)if(list[i].toLowerCase().replace(/[^a-z0-9]/g,"")===t)return list[i];
+  m=t.match(/^(grade|gr|g)?([1-7])$/);if(m&&!isSec())return "Grade "+m[2];
+  m=t.match(/^(form|f)?([1-6])$/);if(m&&isSec())return "Form "+m[2];
+  return "";
+}
+function nkey(name,ph){return String(name||"").toLowerCase().replace(/\s+/g," ").trim()+"|"+String(ph||"").replace(/\D/g,"").slice(-9)}
+function ikey(name,ph,gr){var d=String(ph||"").replace(/\D/g,"");return d.length>=9?nkey(name,ph):"x|"+String(name||"").toLowerCase().replace(/\s+/g," ").trim()+"|"+gr}
+function parseStudents(text){
+  var rows=splitCSV(text);if(!rows.length)return[];
+  var h=rows[0].map(function(x){return x.toLowerCase()}),idx={name:-1,grade:-1,g:-1,ph:-1,bd:-1,gd:-1,stream:-1},hasHead=h.some(function(x){return /name/.test(x)});
+  if(hasHead){h.forEach(function(x,i){
+    if(/gender|^sex/.test(x)){idx.gd=i}
+    else if(/parent|guardian/.test(x)&&/name/.test(x)){idx.g=i}
+    else if(/phone|whatsapp|mobile|cell|contact|number/.test(x)){idx.ph=i}
+    else if(/stream|arts|stream\/set/.test(x)){idx.stream=i}
+    else if(/class|grade|form/.test(x)){idx.grade=i}
+    else if(/board|day/.test(x)){idx.bd=i}
+    else if(/name|pupil|learner|student/.test(x)&&idx.name<0){idx.name=i}});
+    rows=rows.slice(1)}
+  else idx=(S.mem&&S.mem.role==="teacher")?{name:0,grade:-1,g:1,ph:2,bd:3,gd:4}:{name:0,grade:1,g:2,ph:3,bd:4,gd:5};
+  var seen={},have={},teacher=S.mem&&S.mem.role==="teacher";
+  S.stu.concat(S.left||[]).forEach(function(x){have[ikey(x.name,x.guardian_phone,x.grade)]=1});
+  return rows.filter(function(r){return r.some(function(c){return String(c||"").trim()})}).map(function(r,i){
+    var get=function(k){return k>=0&&r[k]!=null?String(r[k]).trim():""};
+    var name=get(idx.name),g=get(idx.g),ph=get(idx.ph).replace(/[^\d+]/g,""),why="",warn=[],rawGr=get(idx.grade),gr=teacher?S.mem.grade:normGrade(rawGr);
+    var gender=/^f/i.test(get(idx.gd))?"F":/^m/i.test(get(idx.gd))?"M":null,boarding=/board/i.test(get(idx.bd));
+    if(/^7\d{8}$/.test(ph))ph="0"+ph;
+    if(!name)why="Name is missing";
+    else if(!gr){
+      if(S.impGrade){gr=S.impGrade;warn.push("Class "+(rawGr?"“"+rawGr+"” not recognised":"missing")+": placed in "+gr+", change it if that is wrong")}
+      else why="Class "+(rawGr?"“"+rawGr+"” not recognised":"missing")+". Choose a class for such rows above, or fix the sheet"}
+    if(!why){
+      if(!g)warn.push("Parent name is missing: ask the parent or class teacher");
+      var digits=ph.replace(/\D/g,"");
+      if(!digits)warn.push("Parent WhatsApp number is missing: parent login and fee reminders need it");
+      else if(!/^\+?[0-9]{9,15}$/.test(ph))warn.push("Parent number “"+ph+"” looks wrong: check the digits");
+      if(boarding&&!gender)warn.push("Gender is missing: boarders need it for a room");
+    }
+    var rawSt=get(idx.stream),stn="";
+    if(teacher){stn=S.mem.stream||""}
+    else if(rawSt&&gr&&!why){var mm=strOf(gr).filter(function(z){return z.name.toLowerCase()===rawSt.toLowerCase()})[0];if(mm)stn=mm.name;else warn.push("Stream “"+rawSt+"” is not set up for "+gr+": the pupil is added without a stream")}
+    var key=ikey(name,ph,gr),st=why?"bad":(warn.length?"warn":"ok");
+    if(!why){if(have[key]){st="dup";why="Already registered"}else if(seen[key]){st="dup";why="Repeated in this list"}else seen[key]=1}
+    return{n:i+1,name:name,grade:gr,stream:stn,g:g,ph:ph.length>16?"":ph,rawph:ph,boarding:boarding,gender:gender,status:st,why:why||warn.join("; ")};
+  });
+}
+function addOneV(){
+  return '<div class="card"><h2>Add one student</h2><p class="muted">For a single new pupil. To add many at once, use the spreadsheet import below. If the same name and parent number are already registered, nothing is added twice.</p><form data-f="stuoff"><div class="row"><div><label>Full name</label><input name="name" required maxlength="80"></div><div><label>Class</label><select name="grade">'+classOpts("",true)+'</select></div></div><div class="row"><div><label>Parent or guardian name</label><input name="g" required maxlength="80"></div><div><label>Parent WhatsApp number</label><input name="ph" required inputmode="tel" placeholder="+263771234567"></div></div><label>Day or boarding</label><select name="boarding" style="max-width:220px"><option value="0">Day</option><option value="1">Boarding</option></select><label>Gender</label><select name="gender" style="max-width:220px"><option value="">Not set</option><option value="M">Male</option><option value="F">Female</option></select><button class="btn">Add student</button></form></div>';
+}
+function impV(){
+  var teacher=S.mem.role==="teacher",tpl="data:text/csv;charset=utf-8,"+encodeURIComponent("name,class,parent name,parent whatsapp,boarding,gender"+(teacher?"":",stream")+"\nTendai Moyo,"+(teacher?S.mem.grade:(isSec()?"Form 1":"Grade 3"))+",Mr Moyo,0771234567,day,male"+(teacher?"":",")+"\n");
+  var imp=S.imp,ok1=imp?imp.filter(function(r){return r.status==="ok"}).length:0,dup=imp?imp.filter(function(r){return r.status==="dup"}).length:0,bad=imp?imp.filter(function(r){return r.status==="bad"}).length:0,wn=imp?imp.filter(function(r){return r.status==="warn"}).length:0;
+  var h='<div class="card"><h2>Import students from a spreadsheet</h2><p class="muted">'+(teacher?'Every student goes into '+E(clsLabel(S.mem.grade,S.mem.stream))+'. ':'')+'Columns: <b>name, '+(teacher?'':'class, ')+'parent name, parent whatsapp, boarding, gender'+(teacher?'':', stream')+'</b> (boarding, gender and stream are optional; boarders need a gender to be given a room). In Excel you can either save the sheet as <b>CSV</b> and choose the file here, or select the cells, copy them and paste them below. Students already registered (same name and parent number) are skipped.</p><a class="btn alt sm" download="schoolwise-students.csv" href="'+tpl+'">Download an example file</a><label for="impfile" style="margin-top:16px">Choose a CSV file</label><input id="impfile" type="file" accept=".csv,.txt,text/csv,text/plain"><label for="imptext">…or paste the rows here</label><textarea id="imptext" style="min-height:130px" placeholder="Tendai Moyo, Grade 3, Mr Moyo, 0771234567">'+E(S.impText||"")+'</textarea><button class="btn" data-a="impcheck">Check the list</button>'+(imp?'<button class="btn alt" data-a="impclear">Clear</button>':'')+'</div>';
+  if(imp){
+    var addN=ok1+wn,gsel=teacher?'':'<label for="impgr">Class for rows with no class</label><select id="impgr" style="max-width:260px"><option value="">Do not add those rows</option>'+opts(SG(),S.impGrade)+'</select>';
+    h+='<div class="card tw"><h2>'+ok1+' ready · '+wn+' with warnings · '+dup+' skipped · '+bad+' cannot be added</h2>'+gsel+(imp.length?'<table style="margin-top:12px"><tr><th>#</th><th>Name</th><th>Class</th><th>Parent</th><th>WhatsApp</th><th></th></tr>'+imp.slice(0,300).map(function(r){return '<tr><td>'+r.n+'</td><td>'+E(r.name)+'</td><td>'+E(clsLabel(r.grade,r.stream))+'</td><td>'+E(r.g)+'</td><td>'+E(r.rawph||r.ph)+'</td><td>'+(r.status==="ok"?'<b>Ready</b>':r.status==="warn"?'<span class="err"><b>Will be added.</b> Please correct: '+E(r.why)+'</span>':'<span class="'+(r.status==="bad"?'err':'muted')+'">'+E(r.why)+'</span>')+'</td></tr>'}).join("")+'</table>':'<p class="muted">Nothing found. Check the columns.</p>')+(addN?'<button class="btn" data-a="impgo">Add '+addN+' students</button>':'')+(wn?'<p class="muted" style="margin-top:10px">Students with a red warning are still added, so nobody is lost. They are marked in the student list until you open them and press Edit details.</p>':'')+(bad?'<p class="muted" style="margin-top:10px">Rows that cannot be added have no name or no class. Fix them in your spreadsheet, or choose a class above.</p>':'')+'</div>';
+  }
+  return (teacher?'':addOneV())+h;
+}
+function nextGrade(g){
+  if(isSec()){var i=SEC.indexOf(g);return i<0?"":(g==="Form 4"||g==="Form 6")?"Left school":SEC[i+1]}
+  var P=GR.slice(0,9),j=P.indexOf(g);return j<0?"":j===P.length-1?"Left school":P[j+1];
+}
+function promoV(){
+  var by={};S.stu.forEach(function(x){(by[x.grade]=by[x.grade]||[]).push(x)});
+  var list=SG(),order=list.filter(function(g){return by[g]}),targets=list.concat(["Left school"]);
+  var h='<div class="card"><h2>Promote students to the next class</h2><p class="muted">Do this once, at the start of the new year. Choose where each class moves to. Pupils who repeat the year can be ticked below and they stay where they are. A pupil’s unpaid fees (or credit) travel with them, and the new class fee is added.'+(isSec()?' Subject teachers then add the classes to their subjects again with “Add all”.':'')+'</p>';
+  if(!order.length)return h+'<p class="muted">There are no students to promote yet.</p></div>';
+  h+='<form data-f="promo"><div class="tw"><table style="min-width:0"><tr><th>Class</th><th>Students</th><th>Move to</th></tr>'+order.map(function(g){var d=nextGrade(g);return '<tr><td>'+E(g)+'</td><td>'+by[g].length+'</td><td><select name="to_'+E(g)+'" aria-label="Move '+E(g)+' to"><option value="">Do not move</option>'+targets.filter(function(t){return t!==g}).map(function(t){return '<option'+(t===d?' selected':'')+'>'+E(t)+'</option>'}).join("")+'</select></td></tr>'}).join("")+'</table></div>'+
+  '<h3 style="margin-top:16px">Pupils repeating the year</h3>'+order.map(function(g){return '<details><summary>'+E(g)+' ('+by[g].length+')</summary>'+by[g].map(function(x){return '<label class="chk"><input type="checkbox" name="rp_'+E(x.id)+'"> '+E(x.name)+'</label>'}).join("")+'</details>'}).join("")+
+  '<button class="btn">Promote students</button></form></div>';
+  var owing=(S.left||[]).filter(function(x){return Number(x.balance)>0});
+  if((S.left||[]).length)h+='<div class="card tw"><h2>Pupils who have left ('+S.left.length+')</h2>'+(owing.length?'<p class="muted">Still owing fees: '+owing.length+' · '+money(sum(owing,"balance"))+'</p><table><tr><th>Adm.</th><th>Name</th><th>Parent</th><th>Balance</th></tr>'+owing.map(function(x){return '<tr><td>'+E(x.adm_no)+'</td><td>'+E(x.name)+'</td><td>'+E(x.guardian_name)+' · '+E(x.guardian_phone)+'</td><td>'+money(x.balance)+'</td></tr>'}).join("")+'</table>':'<p class="muted">Nobody who left owes fees.</p>')+'</div>';
+  return h;
+}
+function dashV(){
+  var m=S.mem,adm=m.role!=="teacher",head=m.role==="admin",h='<h1 style="margin-top:24px">'+E(m.full_name||"Welcome")+'</h1><p class="muted">'+(adm?(isPlus()?"Premium+ plan · ":isPrem()?"Premium plan · ":"Free plan · "):"")+(head?"Headmaster":m.role==="boarding"?"Boarding master":adm?"Administrator":isSec()?(m.home_grade?"Class teacher of "+E(clsLabel(m.home_grade,m.home_stream))+" and subject teacher":"Subject teacher"):"Teacher, "+E(clsLabel(m.grade,m.stream)))+'</p>';
+  if(S.school.status&&S.school.status!=="approved")return h+'<div class="card"><h2>Thank you for registering</h2><p>The approval process will start shortly.</p></div>';
+  if(S.view==="receipt")return receiptV();
+  if(S.view==="card")return cardV();
+  if(S.view==="cmpcard")return cmpCardV();
+  if(S.view==="student")return studV();
+  var urgent=S.reps.filter(function(r){return r.urgent}).length;
+  var proofN=(S.proofs||[]).filter(function(x){return x.status==="pending"}).length;
+  var appsN=S.aAll.filter(function(a){return a.status==="submitted"}).length;
+  var board=m.role==="boarding",tabs=board?[["brd","Hostels and rooms"],["bst","Boarders"]]:head?[["stu","Students and payments"],["pay","Receipts"],["proofs","Payment proofs"+(proofN?" ("+proofN+")":"")],["att","Attendance today"],["cmp","Term reports"],["rem","Fee reminders"],["apps","Applications"+(appsN?" ("+appsN+")":"")],["fee","Fees by grade"],["str","Streams"],["exp","Expenses"],["notes","Notices"],["imp","Import students"],["promo","Promote students"],["brd","Hostels and rooms"],["bst","Boarders"],["lib","eLibrary"],["tea","Staff"+(S.reqs.length?" ("+S.reqs.length+")":"")],["rep","Reports"+(urgent?" ("+urgent+" urgent)":"")],["rate","Bank rate"],["set","Payment setup"]]
+  :adm?[["stu","Students and payments"],["pay","Receipts"],["proofs","Payment proofs"+(proofN?" ("+proofN+")":"")],["fee","Fees by grade"],["str","Streams"],["rem","Fee reminders"],["exp","Expenses"],["apps","Applications"+(appsN?" ("+appsN+")":"")],["notes","Notices"],["imp","Import students"],["promo","Promote students"],["brd","Hostels and rooms"],["bst","Boarders"],["lib","eLibrary"],["rate","Bank rate"],["set","Payment setup"]]
+  :isSec()?[["att","Today’s register"],["cls","My students"],["mk","Marks"],["asg","Assignments"],["lib","eLibrary"],["rep","Reports"]]:[["att","Today’s register"],["cls","My class"],["rc","Term reports"],["asg","Assignments"],["imp","Import class"],["lib","eLibrary"],["rep","Reports"]];
+  if(homeG())tabs=[["hatt","Class register"],["hcls","My class"]].concat(tabs);
+  h+='<div class="tabs">'+tabs.map(function(x){return '<button data-a="tab" data-t="'+x[0]+'" aria-current="'+(S.tab===x[0])+'"><span class="ti" aria-hidden="true">'+(TABICON[x[0]]||"•")+'</span><span>'+x[1]+(x[0]==="lib"?(!isPlus()?' <span class="pro">Premium+</span>':''):(TABPREM[x[0]]&&!isPrem()?' <span class="pro">Premium</span>':''))+'</span></button>'}).join("")+'</div>';
+  if(isSec()&&!adm&&S.tab!=="hatt"&&S.tab!=="hcls"){h+=grpBar();if(!S.groups.length)return h}
+  if(S.tab==="hatt"&&homeG())h+=hattV();
+  if(S.tab==="hcls"&&homeG())h+=hclsV();
+  if(S.tab==="att")h+=adm?attSumV():attV();
+  if(S.tab==="exp"&&adm)h+=isPrem()?expV():upgrade("The expenses ledger");
+  if(S.tab==="notes"&&adm)h+=notesV();
+  if(S.tab==="proofs"&&adm)h+=proofsTabV();
+  if(S.tab==="imp")h+=impV();
+  if(S.tab==="promo"&&adm)h+=promoV();
+  if(S.tab==="lib"&&m.role!=="boarding")h+=isPlus()?libV():upgradePlus("The eLibrary");
+  if(S.tab==="brd"&&adm)h+=isPrem()?brdV():upgrade("Boarding, hostels and automatic room allocation");
+  if(S.tab==="bst"&&adm)h+=isPrem()?bstV():upgrade("Boarding, hostels and automatic room allocation");
+  if(S.tab==="pay"&&adm)h+=payTabV();
+  if(S.tab==="cls")h+=classV();
+  if(S.tab==="rc"&&!adm)h+=rcTabV();
+  if(S.tab==="rate"&&adm)h+=isPrem()?rateV():upgrade("The ZiG bank rate shown to parents");
+  if(S.tab==="mk"&&!adm)h+=marksV();
+  if(S.tab==="cmp"&&head)h+=cmpTabV();
+  if(S.tab==="rem"&&adm)h+=remindV();
+  if(S.tab==="apps"&&adm)h+=isPrem()?appsTabV():upgrade("Online applications");
+  if(S.tab==="tea"&&head&&isSec())h+=addSubV();
+  if(S.tab==="asg")h+=asgBlock();
+  if(S.tab==="rep")h+='<div class="card"><h2>Reports'+(adm?' from teachers':' for my class')+'</h2>'+repList(S.reps,true)+'</div>';
+  if(S.tab==="stu")h+=stuTabV();
+  if(S.tab==="str"&&adm&&m.role!=="boarding")h+=strV();
+  if(S.tab==="fee")h+='<div class="card"><h2>Fees by grade</h2><p class="muted">New students get their grade’s fee automatically, and a pupil’s fee changes if they move between day and boarding. Saving a fee also updates the students already in that grade. Leave the boarding fee empty if boarders pay the same as day pupils.</p><form data-f="fee"><div class="row"><div><label>Grade</label><select name="grade">'+opts(SG())+'</select></div><div><label>Day pupil term fee (US$)</label><input name="fee" type="number" min="0" step="0.01" required></div><div><label>Boarding term fee (US$)</label><input name="bfee" type="number" min="0" step="0.01" placeholder="Same as day"></div></div><button class="btn">Save fee</button></form></div><div class="card tw"><h2>Fees now</h2>'+(S.gf.length?'<table><tr><th>Grade</th><th>Day</th><th>Boarding</th></tr>'+S.gf.map(function(x){return '<tr><td>'+E(x.grade)+'</td><td>'+money(x.fee)+'</td><td>'+(x.boarding_fee!=null?money(x.boarding_fee):'<span class="muted">Same as day</span>')+'</td></tr>'}).join("")+'</table>':'<p class="muted">No fees set yet.</p>')+'</div>';
+  if(S.tab==="tea"&&head)h+='<div class="card"><h2>Requests to join</h2><div class="list">'+(S.reqs.length?S.reqs.map(function(r){return '<div><span><b>'+E(r.full_name)+'</b> · '+reqWhat(r)+'</span><span><button class="btn sm" data-a="ans" data-id="'+E(r.user_id)+'" data-y="1">Approve</button> <button class="btn alt sm" data-a="ans" data-id="'+E(r.user_id)+'" data-y="0">Decline</button></span></div>'}).join(""):'<p class="muted">No requests waiting.</p>')+'</div></div><div class="card"><h2>Staff</h2><div class="list">'+S.mems.map(function(x){return '<div><span>'+E(x.full_name||"")+' · '+(x.role==="admin"?"Headmaster":x.role==="bursar"?"Administrator":x.role==="boarding"?"Boarding master":x.grade==="SUBJECT"?subjList(x.user_id)+hmSel(x):mcSel(x))+'</span>'+(x.user_id!==S.user.id?'<button class="btn alt sm" data-a="delmem" data-id="'+E(x.user_id)+'">Remove</button>':'')+'</div>'}).join("")+'</div></div>';
+  if(S.tab==="set"&&adm)h+=isPrem()?setV():upgrade("Paynow and EcoCash payment details for parents");
+  return h;
+}
+function render(){
+  var fq=document.activeElement&&document.activeElement.id==="q";
+  var v=S.view,inner=v==="find"?findV():v==="school"?schoolV():v==="parent"?parentV():v==="auth"?authV():v==="reg"?regV():v==="join"?joinV():v==="pending"?pendingV():v==="papp"?pappV():v==="child"?childV():v==="apply"?applyV():dashV();
+  A.innerHTML=head()+'<main class="wrap">'+inner+'</main>';
+  if(fq){var q=document.getElementById("q");q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+}
+A.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;render()}
+  if(e.target.id==="remtpl"){S.remTpl=e.target.value}});
+A.addEventListener("input",function(e){
+  var id=e.target.id;if(id!=="sq"&&id!=="lq"&&id!=="plq")return;
+  var pos=e.target.selectionStart;if(id==="sq")S.sq=e.target.value;else if(id==="lq")S.lq=e.target.value;else S.plq=e.target.value;render();
+  var n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}
+});
+A.addEventListener("change",async function(e){if(e.target.id==="joinas"){S.joinAs=e.target.value;render();return}
+  if(e.target.id==="sw"){S.swarn=e.target.checked;render();return}
+  if(e.target.id==="impgr"){S.impGrade=e.target.value;S.imp=parseStudents(S.impText||"");render();return}
+  if(e.target.id==="plsub"){S.plsub=e.target.value;render();return}
+  if(e.target.id==="bf"){S.bf=e.target.value;render();return}
+  if(e.target.dataset&&e.target.dataset.mv){var v=e.target.value,hid=null,rid=null;if(v.indexOf("r:")===0){rid=v.slice(2);hid=((S.rooms||[]).filter(function(x){return x.id===rid})[0]||{}).hostel_id}else if(v.indexOf("h:")===0)hid=v.slice(2);
+    try{ok(await sb.rpc("move_boarder",{p_student:e.target.dataset.mv,p_hostel:hid,p_room:rid}));toast("Saved.")}catch(x){fail(x)}await loadDash();return}
+  if(e.target.id==="smode"){try{var mv2=e.target.value;ok(await sb.from("schools").update({stream_mode:mv2}).eq("id",S.school.id));S.school.stream_mode=mv2;toast(mv2==="auto"?"Automatic placement is on. Press Place all for pupils already waiting.":"Saved.");render()}catch(x){fail(x)}return}
+  if(e.target.dataset&&e.target.dataset.ps){try{ok(await sb.rpc("set_stream",{p_student:e.target.dataset.ps,p_stream:e.target.value}));toast("Placed.")}catch(x){fail(x)}await loadDash();return}
+  if(e.target.dataset&&e.target.dataset.hm!==undefined){try{var hm=e.target.value?splitC(e.target.value):{grade:null,stream:null};ok(await sb.rpc("set_member_home",{p_school:S.school.id,p_user:e.target.dataset.hm,p_grade:hm.grade,p_stream:hm.stream||null}));toast("Saved.")}catch(x){fail(x)}await loadDash();return}
+  if(e.target.dataset&&e.target.dataset.mc){try{var cm=splitC(e.target.value);ok(await sb.rpc("set_member_class",{p_school:S.school.id,p_user:e.target.dataset.mc,p_grade:cm.grade,p_stream:cm.stream||null}));toast("Saved.")}catch(x){fail(x)}await loadDash();return}
+  if(e.target.dataset&&e.target.dataset.gd){try{ok(await sb.rpc("set_boarder_info",{p_student:e.target.dataset.gd,p_gender:e.target.value||null,p_boarding:null}));toast("Saved.")}catch(x){fail(x)}await loadDash();return}
+if(e.target.id==="rcterm"){S.term=e.target.value;await loadDash();return}
+  if(e.target.id==="grp"){S.grp=e.target.value;await loadDash();return}
+  if(e.target.id==="sg"){S.sg=e.target.value;render();return}
+  if(e.target.id==="expmonth"){S.expMonth=e.target.value;render();return}
+  if(e.target.id==="impfile"&&e.target.files[0]){var fr=new FileReader();fr.onload=function(){S.impText=String(fr.result||"");S.imp=parseStudents(S.impText);render()};fr.readAsText(e.target.files[0]);return}
+  if(e.target.id==="aplv"){S.apLv=e.target.value;S.apSchool=null;S.apGrade=null;render();return}
+  if(e.target.id==="apkid"){S.apKid=e.target.value;render();return}
+  if(e.target.id==="apsch"){S.apSchool=e.target.value;S.apGrade=null;render();return}
+  if(e.target.id==="apgr"){S.apGrade=e.target.value;render();return}
+  if(e.target.id==="remg"){S.remGrade=e.target.value;render();return}
+  if(e.target.id==="remmin"){S.remMin=e.target.value;render();return}
+  if(e.target.id==="remtpl"){render();return}
+  if(e.target.id==="afil"){S.aFilter=e.target.value;render();return}
+  if(e.target.id==="attd"&&e.target.value){S.attDate=e.target.value;await loadDash()}});
+A.addEventListener("click",async function(e){
+  var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id;
+  try{
+  if(a==="find"){S.view="find";S.school=null;S.mem=null;S.par=null;S.reg=false;await loadSchools()}
+  else if(a==="pick"){S.school=S.schools.filter(function(x){return x.id===id})[0];S.view="school";S.par=null;render()}
+  else if(a==="mine"){S.school=S.my.filter(function(x){return x.id===id})[0];await enter()}
+  else if(a==="appr"){var yes=b.dataset.y==="1";ok(await sb.from("schools").update({status:yes?"approved":"rejected"}).eq("id",id));toast(yes?"School approved.":"School rejected.");await loadSchools()}
+  else if(a==="rcpt"){S.rid=id;S.view="receipt";render();window.scrollTo(0,0)}
+  else if(a==="print"){window.print()}
+  else if(a==="rcopen"){S.rcStu=id;S.view="card";render();window.scrollTo(0,0)}
+  else if(a==="cmpopen"){S.cmpStu=id;S.view="cmpcard";render();window.scrollTo(0,0)}
+  else if(a==="unenrol"){var gq=curGrp();if(!confirm("Remove this student from "+gq.subject+"?"))return;ok(await sb.from("enrolments").delete().eq("student_id",id).eq("subject",gq.subject));await loadDash()}
+  else if(a==="papply"){S.authFor="parent";S.goApply=false;if(S.user)await openParent();else{S.signup=false;S.view="auth";render()}}
+  else if(a==="applyhere"){S.apSchool=S.school.id;S.apGrade=null;S.goApply=true;S.authFor="parent";if(S.user)await openParent();else{S.signup=false;S.view="auth";render()}}
+  else if(a==="newkid"){S.chId=null;S.view="child";render();window.scrollTo(0,0)}
+  else if(a==="editkid"){S.chId=id;S.view="child";render();window.scrollTo(0,0)}
+  else if(a==="applynew"){await loadAg();S.view="apply";render()}
+  else if(a==="backp"){S.view="papp";render()}
+  else if(a==="accept"){var ap=S.apps.filter(function(x){return x.id===id})[0],n2=S.apps.filter(function(x){return x.applicant_id===ap.applicant_id&&x.id!==ap.id&&["submitted","review","offered","waitlisted"].indexOf(x.status)>-1}).length;
+    if(!confirm("Accept the offer from "+((ap.schools||{}).name||"this school")+"?"+(n2?" Your "+n2+" other application"+(n2>1?"s":"")+" will be withdrawn.":"")))return;
+    ok(await sb.rpc("accept_offer",{p_app:id}));toast("Offer accepted.");await loadParent();render()}
+  else if(a==="withdraw"){if(!confirm("Are you sure?"))return;ok(await sb.rpc("withdraw_application",{p_app:id}));await loadParent();render()}
+  else if(a==="appdec"){var st2=b.dataset.s,days=7,note=null;if(st2==="offered"){days=parseInt(prompt("How many days is the offer valid for?","7"));if(!(days>0))return}if(st2==="declined"||st2==="waitlisted"){note=prompt("Note for the parent (optional)","")||null}
+    ok(await sb.rpc("decide_application",{p_app:id,p_status:st2,p_days:days,p_note:note}));toast("Saved.");await loadDash()}
+  else if(a==="slip"){var w=window.open("","_blank");try{var sg=ok(await sb.storage.from("result-slips").createSignedUrl(b.dataset.p,300));w.opener=null;w.location=sg.signedUrl}catch(x2){if(w)w.close();throw x2}}
+  else if(a==="enrolapp"){if(!confirm("Enrol this student now?"))return;ok(await sb.rpc("enrol_applicant",{p_app:id}));toast("Student enrolled.");await loadDash()}
+  else if(a==="renstr"){var nn=prompt("New name for this stream");if(!nn||!nn.trim())return;ok(await sb.rpc("rename_stream",{p_id:id,p_name:nn}));toast("Renamed.");await loadDash()}
+  else if(a==="delstr"){if(!confirm("Delete this stream? Its pupils go back to waiting for a stream."))return;ok(await sb.from("streams").delete().eq("id",id));toast("Stream deleted.");await loadDash()}
+  else if(a==="placeall"){var np=ok(await sb.rpc("place_streams",{p_school:S.school.id}));toast(np+" pupil"+(np===1?"":"s")+" placed.");await loadDash()}
+  else if(a==="delag"){ok(await sb.from("application_grades").delete().eq("school_id",S.school.id).eq("grade",b.dataset.g));await loadDash()}
+  else if(a==="autosend"){
+    var min=Number(S.remMin)||0;var ids=S.stu.filter(function(x){return Number(x.balance)>=Math.max(min,0.01)&&clsMatch(x,S.remGrade)}).map(function(x){return x.id}).slice(0,200);
+    if(!ids.length)return;if(!confirm("Send a WhatsApp fee reminder to "+ids.length+" parent(s) now?"))return;
+    b.disabled=true;b.textContent="Sending...";
+    var r;try{r=await sb.functions.invoke("send-whatsapp",{body:{school_id:S.school.id,student_ids:ids}})}catch(x){r={error:x}}
+    var d=r.data;if(r.error&&r.error.context&&r.error.context.json){try{d=await r.error.context.json()}catch(e){}}
+    if(!d&&r.error&&!(r.error.context&&r.error.context.json))d={error:"Could not reach the send-whatsapp function. Deploy it again in Supabase (Edge Functions)."};
+    if(!d||d.error){toast((d&&d.error)||"Could not send. Check the WhatsApp setup.");b.disabled=false;b.textContent="Send automatically";return}
+    var why=d.first_error?" Reason: "+d.first_error:"";
+    toast("Sent "+d.sent+", skipped "+d.skipped+", failed "+d.failed+(d.failed?"."+why:"."));
+    await loadDash();
+  }
+  else if(a==="remind"){sb.from("fee_reminders").insert({school_id:S.school.id,student_id:id}).then(function(){S.rem[id]=new Date().toISOString()})}
+  else if(a==="setplan"){ok(await sb.from("schools").update({plan:b.dataset.p}).eq("id",id));toast("Plan updated.");await loadSchools()}
+  else if(a==="delsub"){ok(await sb.from("teaching_assignments").delete().eq("id",id));await loadDash()}
+  else if(a==="parent"){S.view="parent";S.par=null;render()}
+  else if(a==="staff"){S.reg=false;S.authFor="staff";if(S.user)await enter();else{S.view="auth";render()}}
+  else if(a==="newschool"){S.reg=true;S.authFor="staff";S.school=null;if(S.user){S.view="reg";render()}else{S.signup=true;S.view="auth";render()}}
+  else if(a==="toggle"){S.signup=!S.signup;render()}
+  else if(a==="out"){await sb.auth.signOut();S.user=null;S.mem=null;S.view=S.school?"school":"find";render()}
+  else if(a==="tab"){S.tab=b.dataset.t;render()}
+  else if(a==="viewproof"){S.proofImg=S.proofImg||{};if(S.proofImg[id]){delete S.proofImg[id];render();return}
+    var pr0=(S.proofs||[]).filter(function(x){return x.id===id})[0];if(!pr0)return;
+    var su=await sb.storage.from("proofs").createSignedUrl(pr0.file_path,600);if(su.error)throw su.error;S.proofImg[id]=su.data.signedUrl;render()}
+  else if(a==="proofok"){var pr1=(S.proofs||[]).filter(function(x){return x.id===id})[0];if(!pr1)return;var amt1=parseFloat(prompt("Amount actually received for "+pstu(pr1.student_id).name+" (US$). Check it against your statement first.",pr1.amount));if(!(amt1>0))return;
+    ok(await sb.rpc("decide_proof",{p_id:id,p_status:"accepted",p_amount:amt1,p_note:null}));toast("Payment recorded and receipt created.");await loadDash()}
+  else if(a==="proofre"){var why=prompt("What should the parent do? (the parent will see this)","Please upload a clearer picture that shows the amount and the reference.");if(why===null)return;
+    ok(await sb.rpc("decide_proof",{p_id:id,p_status:"resend",p_amount:null,p_note:why}));toast("Marked. Press Send on WhatsApp to tell the parent.");await loadDash()}
+  else if(a==="proofno"){var why2=prompt("Why is it not accepted? (the parent will see this)","We could not find this payment on our statement.");if(why2===null)return;
+    ok(await sb.rpc("decide_proof",{p_id:id,p_status:"rejected",p_amount:null,p_note:why2}));toast("Proof rejected.");await loadDash()}
+  else if(a==="plib"){S.plib=true;render();window.scrollTo(0,0)}
+  else if(a==="plibback"){S.plib=false;render();window.scrollTo(0,0)}
+  else if(a==="dellib"){var it=(S.lib||[]).filter(function(x){return x.id===id})[0];if(!it||!confirm("Delete “"+it.title+"”?"))return;if(it.file_path)await sb.storage.from("library").remove([it.file_path]);ok(await sb.from("library_items").delete().eq("id",id));toast("Deleted.");await loadDash()}
+  else if(a==="pubres"){if(!confirm("Publish the "+S.term+" results to every parent now?"))return;ok(await sb.rpc("publish_results",{p_school:S.school.id,p_term:S.term,p_on:true}));toast("Results published.");await loadDash()}
+  else if(a==="unpub"){if(!confirm("Hide the "+S.term+" results from parents again?"))return;ok(await sb.rpc("publish_results",{p_school:S.school.id,p_term:S.term,p_on:false}));toast("Results hidden.");await loadDash()}
+  else if(a==="alloprev"){S.alloc=ok(await sb.rpc("allocate_boarders",{p_school:S.school.id,p_apply:false}));render()}
+  else if(a==="allocancel"){S.alloc=null;render()}
+  else if(a==="alloapply"){var pn=(S.alloc&&S.alloc.placed||[]).length;if(!confirm("Give rooms to "+pn+" boarders now?"))return;ok(await sb.rpc("allocate_boarders",{p_school:S.school.id,p_apply:true}));S.alloc=null;toast("Rooms allocated.");await loadDash()}
+  else if(a==="delhostel"){if(!confirm("Delete this hostel and its rooms? Boarders in it will have no room until you allocate again."))return;ok(await sb.from("hostels").delete().eq("id",id));await loadDash()}
+  else if(a==="delroom"){if(!confirm("Delete this room? Its boarders will have no room until you allocate again."))return;ok(await sb.from("rooms").delete().eq("id",id));await loadDash()}
+  else if(a==="editroom"){var v1=prompt("How many beds in this room? Leave empty for no limit.","");if(v1===null)return;var nb=parseInt(v1);ok(await sb.rpc("edit_room",{p_id:id,p_beds:nb>0?nb:null}));await loadDash()}
+  else if(a==="edithost"){var hh=(S.hostels||[]).filter(function(x){return x.id===id})[0];var v2=prompt("How many pupils can this hostel hold? Leave empty for no limit.",hh&&hh.capacity||"");if(v2===null)return;var nc=parseInt(v2);ok(await sb.rpc("edit_hostel",{p_id:id,p_name:hh.name,p_capacity:nc>0?nc:null}));await loadDash()}
+  else if(a==="mkboard"){ok(await sb.rpc("set_boarder_info",{p_student:id,p_gender:null,p_boarding:true}));toast("Now a boarder. Set the gender if it is missing.");await loadDash()}
+  else if(a==="joinas"){S.joinAs=b.dataset.r;render()}
+  else if(a==="delexp"){if(!confirm("Delete this expense?"))return;ok(await sb.from("expenses").delete().eq("id",id));await loadDash()}
+  else if(a==="delnote"){if(!confirm("Delete this notice?"))return;ok(await sb.from("notices").delete().eq("id",id));await loadDash()}
+  else if(a==="impcheck"){var ta=document.getElementById("imptext");S.impText=ta?ta.value:S.impText;S.imp=parseStudents(S.impText||"");render()}
+  else if(a==="impclear"){S.imp=null;S.impText="";S.impGrade="";render()}
+  else if(a==="impgo"){var good=(S.imp||[]).filter(function(r){return r.status==="ok"||r.status==="warn"});if(!good.length)return;if(!confirm("Add "+good.length+" students?"))return;b.disabled=true;b.textContent="Importing...";
+    var recs=good.map(function(r){return{school_id:S.school.id,name:r.name,grade:S.mem.role==="teacher"?S.mem.grade:r.grade,stream:r.stream||null,boarding:!!r.boarding,gender:r.gender||null,guardian_name:r.g||"",guardian_phone:r.ph||""}});
+    for(var ci=0;ci<recs.length;ci+=100)ok(await sb.from("students").insert(recs.slice(ci,ci+100)));
+    S.imp=null;S.impText="";S.impGrade="";var nwarn=good.filter(function(r){return r.status==="warn"}).length;toast(good.length+" students added."+(nwarn?" "+nwarn+" need corrections: they are marked in red.":""));await loadDash()}
+  else if(a==="enrolall"){var gg=curGrp();var n=ok(await sb.rpc("enrol_whole_class",{p_school:S.school.id,p_subject:gg.subject,p_grade:gg.grade,p_stream:gg.stream||null}));toast(n+" students added to "+gg.subject+".");await loadDash()}
+  else if(a==="open"){S.sel=id;S.view="student";render();window.scrollTo(0,0)}
+  else if(a==="back"){S.view="dash";render()}
+  else if(a==="pay"){var s=S.stu.filter(function(x){return x.id===id})[0],v=parseFloat(prompt("Amount received for "+s.name+" (US$)"));if(!(v>0))return;var m=(prompt("Method: cash, bank, ecocash or online","cash")||"cash").toLowerCase(),ref=prompt("Reference (optional)","")||null;var np=ok(await sb.from("payments").insert({school_id:S.school.id,student_id:id,amount:v,method:m,reference:ref}).select().single());toast("Payment recorded.");S.rid=np.id;await loadDash();S.view="receipt";render();window.scrollTo(0,0)}
+  else if(a==="delasg"){if(!confirm("Delete this assignment?"))return;ok(await sb.from("assignments").delete().eq("id",id));await loadDash()}
+  else if(a==="delmem"){if(!confirm("Remove this staff member?"))return;ok(await sb.from("teaching_assignments").delete().eq("school_id",S.school.id).eq("user_id",id));ok(await sb.from("school_members").delete().eq("school_id",S.school.id).eq("user_id",id));await loadDash()}
+  else if(a==="ans"){ok(await sb.rpc("answer_request",{p_school:S.school.id,p_user:id,p_approve:b.dataset.y==="1"}));toast(b.dataset.y==="1"?"Approved.":"Request declined.");await loadDash()}
+  }catch(x){fail(x)}
+});
+A.addEventListener("submit",async function(e){
+  var f=e.target.closest("[data-f]");if(!f)return;e.preventDefault();var k=f.dataset.f,o=fd(f),btn=f.querySelector(".btn");if(btn)btn.disabled=true;
+  try{
+    if(k==="parent"){var r=ok(await sb.rpc("parent_lookup",{p_school:S.school.id,p_adm:o.adm,p_last4:o.l4}));if(!r)toast("We could not find that child. Check the details.");else{S.par=r;S.plib=false;S.parCred={adm:o.adm,l4:o.l4};render()}}
+    else if(k==="auth"){
+      var res=S.signup?await sb.auth.signUp({email:o.email,password:o.pw}):await sb.auth.signInWithPassword({email:o.email,password:o.pw});
+      if(res.error)throw res.error;
+      if(!res.data.session){toast("Check your email to confirm your account, then log in.");S.signup=false;render();return}
+      S.user=res.data.user;
+      if(S.reg){S.view="reg";render()}else if(S.authFor==="parent"){await openParent()}else if(S.authFor==="any"){await loadSchools();S.view="find";render()}else await enter()}
+    else if(k==="reg"){var id=ok(await sb.rpc("register_school",{p_name:o.name,p_town:o.town,p_pay_url:o.pay||"",p_admin_name:o.who,p_type:o.type}));S.school=ok(await sb.from("schools").select("id,name,town,pay_url,paynow_url,ecocash_number,ecocash_name,school_type,apps_open,apps_close,plan,status").eq("id",id).single());S.reg=false;await enter()}
+    else if(k==="join"){
+      if(isSec()){var tl=[],i2;for(i2=0;i2<6;i2++){var sj=o["sub"+i2],gr=o["gr"+i2];if(sj&&gr){var cg=splitC(gr);tl.push({subject:sj,grade:cg.grade,stream:cg.stream||null})}else if(sj||gr){toast("Choose both a subject and a class on each line.");return}}
+        if(!tl.length){toast("Add at least one subject and class.");return}
+        var hc=o.hg?splitC(o.hg):{grade:"",stream:""};ok(await sb.rpc("request_to_join",{p_school:S.school.id,p_name:o.name,p_grade:"SUBJECT",p_teaches:tl,p_home_grade:hc.grade||null,p_home_stream:hc.stream||null}))}
+      else{var cj=splitC(o.grade);ok(await sb.rpc("request_to_join",{p_school:S.school.id,p_name:o.name,p_grade:cj.grade,p_teaches:[],p_stream:cj.stream||null}))}
+      S.view="pending";render()}
+    else if(k==="stuoff"){var ph0=o.ph.replace(/[^\d+]/g,"");if(/^7\d{8}$/.test(ph0))ph0="0"+ph0;if(!/^\+?[0-9]{9,15}$/.test(ph0)){toast("Enter the parent’s WhatsApp number, for example +263771234567.");return}
+      var have0={};S.stu.concat(S.left||[]).forEach(function(x){have0[nkey(x.name,x.guardian_phone)]=1});
+      if(have0[nkey(o.name,ph0)]){toast("This student is already registered.");return}
+      ok(await sb.from("students").insert({school_id:S.school.id,name:o.name,grade:splitC(o.grade).grade,stream:splitC(o.grade).stream||null,boarding:o.boarding==="1",gender:o.gender||null,guardian_name:o.g,guardian_phone:ph0}));toast("Student added.");await loadDash()}
+    else if(k==="proof"){var fi=f.querySelector('input[type=file]'),file=fi&&fi.files[0],c=S.parCred;
+      if(!file){toast("Choose the picture of your proof.");return}if(!c){toast("Please log in again.");return}
+      var am2=parseFloat(o.amount);if(!(am2>0)){toast("Enter the amount you paid.");return}
+      if(btn)btn.textContent="Uploading...";
+      var cr=ok(await sb.rpc("create_proof",{p_school:S.school.id,p_adm:c.adm,p_last4:c.l4,p_amount:am2,p_method:o.method,p_reference:o.ref||"",p_paid_on:o.date||null,p_note:o.note||""}));
+      var blob=await shrinkImage(file),up=await sb.storage.from("proofs").upload(cr.path,blob,{contentType:blob.type||"image/jpeg"});
+      if(up.error)throw new Error("The picture could not be uploaded. Please use a JPG or PNG screenshot.");
+      ok(await sb.rpc("finish_proof",{p_id:cr.id}));
+      S.par=ok(await sb.rpc("parent_lookup",{p_school:S.school.id,p_adm:c.adm,p_last4:c.l4}));toast("Thank you. The school office will check your proof.");render()}
+    else if(k==="libadd"){var fi2=f.querySelector('input[type=file]'),file2=fi2&&fi2.files[0],link2=(o.link||"").trim();
+      if(!file2&&!link2){toast("Choose a file or paste a link.");return}
+      if(file2&&file2.size>26214400){toast("That file is bigger than 25 MB.");return}
+      if(!file2&&!/^https?:\/\//i.test(link2)){toast("The link must start with http:// or https://");return}
+      var row2={school_id:S.school.id,grade:o.grade||null,subject:o.subject||"",title:o.title,description:o.desc||"",author_name:S.mem.full_name||"",kind:file2?"file":"link"};
+      if(file2){var safe=file2.name.replace(/[^A-Za-z0-9._-]+/g,"_").slice(-80),uid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+        row2.file_path=S.school.id+"/"+uid+"-"+safe;row2.file_name=file2.name;row2.file_size=file2.size;
+        var up2=await sb.storage.from("library").upload(row2.file_path,file2,{contentType:file2.type||"application/octet-stream"});if(up2.error)throw up2.error}
+      else row2.link_url=link2;
+      var ins2=await sb.from("library_items").insert(row2);if(ins2.error){if(file2)await sb.storage.from("library").remove([row2.file_path]);throw ins2.error}
+      toast("Added to the eLibrary.");await loadDash()}
+    else if(k==="hold"){var hv=o.hold===""?null:parseFloat(o.hold);ok(await sb.rpc("set_results_hold",{p_school:S.school.id,p_amount:hv}));S.hold=hv;toast("Saved.");render()}
+    else if(k==="hostel"){ok(await sb.rpc("add_hostel",{p_school:S.school.id,p_name:o.name,p_gender:o.gender,p_mode:o.mode,p_capacity:o.cap?parseInt(o.cap):null}));toast("Hostel added.");await loadDash()}
+    else if(k==="rooms"){var nr=ok(await sb.rpc("add_rooms",{p_hostel:o.hid,p_prefix:o.prefix||"",p_from:parseInt(o.from),p_to:parseInt(o.to),p_beds:o.beds?parseInt(o.beds):null}));toast(nr+" rooms added.");await loadDash()}
+    else if(k==="brule"){ok(await sb.rpc("set_board_rule",{p_school:S.school.id,p_pct:parseInt(o.pct)||0}));S.bpct=parseInt(o.pct)||0;toast("Saved.");render()}
+    else if(k==="joinboard"){ok(await sb.rpc("request_boarding",{p_school:S.school.id,p_name:o.name}));S.view="pending";render()}
+    else if(k==="joinoffice"){ok(await sb.rpc("request_office",{p_school:S.school.id,p_name:o.name}));S.view="pending";render()}
+    else if(k==="exp"){var am=parseFloat(o.amount);if(!(am>0)){toast("Enter the amount spent.");return}ok(await sb.from("expenses").insert({school_id:S.school.id,spent_on:o.date||today(),category:o.cat,description:o.desc,amount:am,paid_to:o.to||null,recorded_by:S.user.id,recorded_name:S.mem.full_name}));toast("Expense saved.");await loadDash()}
+    else if(k==="note"){ok(await sb.from("notices").insert({school_id:S.school.id,grade:o.grade||null,kind:o.kind,title:o.title,body:o.body,event_date:o.date||null,author_name:S.mem.full_name}));toast("Notice posted.");await loadDash()}
+    else if(k==="promo"){var map=[],excl=[];Object.keys(o).forEach(function(key){if(key.indexOf("to_")===0&&o[key]&&o[key]!==key.slice(3))map.push({from:key.slice(3),to:o[key]});if(key.indexOf("rp_")===0&&o[key]==="on")excl.push(key.slice(3))});
+      if(!map.length){toast("Choose where at least one class moves to.");return}
+      var cnt=S.stu.filter(function(x){return map.some(function(m){return m.from===x.grade})&&excl.indexOf(x.id)<0}).length;
+      if(!confirm("Promote "+cnt+" students now? Each pupil’s unpaid fees move with them. This cannot be undone automatically."))return;
+      var mv=ok(await sb.rpc("promote_students",{p_school:S.school.id,p_map:map,p_exclude:excl}));toast(mv+" students promoted.");await loadDash()}
+    else if(k==="stu"){if(!/^\+?[0-9 ]{9,16}$/.test(o.ph)){toast("Enter the parent’s WhatsApp number, for example +263771234567.");return}
+      if(isSec()){var g3=curGrp();ok(await sb.rpc("add_student_to_subject",{p_school:S.school.id,p_subject:g3.subject,p_grade:g3.grade,p_name:o.name,p_guardian:o.g,p_phone:o.ph}))}
+      else ok(await sb.from("students").insert({school_id:S.school.id,name:o.name,grade:S.mem.grade,stream:S.mem.stream||null,boarding:o.boarding==="1",guardian_name:o.g,guardian_phone:o.ph}));
+      toast("Student added.");await loadDash()}
+    else if(k==="stuedit"){var ph2=o.ph.replace(/[^\d+]/g,"");if(/^7\d{8}$/.test(ph2))ph2="0"+ph2;
+      if(ph2&&!/^\+?[0-9]{9,15}$/.test(ph2)&&!confirm("This number looks wrong. Save it anyway?"))return;
+      var of2=S.mem.role!=="teacher";ok(await sb.rpc("update_student",{p_id:S.sel,p_name:o.name,p_guardian_name:o.g||"",p_phone:ph2,p_gender:o.gender||null,p_grade:of2?o.grade:null,p_boarding:of2?o.boarding==="1":null}));
+      if(of2&&o.stream!==undefined){var cs0=S.stu.filter(function(x){return x.id===S.sel})[0]||{};if(o.grade===cs0.grade&&o.stream!==(cs0.stream||""))ok(await sb.rpc("set_stream",{p_student:S.sel,p_stream:o.stream}))}
+      toast("Details saved.");await loadDash()}
+    else if(k==="rep"){var st=S.stu.filter(function(x){return x.id===S.sel})[0];ok(await sb.from("student_reports").insert({school_id:S.school.id,student_id:st.id,grade:st.grade,kind:o.kind,message:o.msg,urgent:o.urgent==="on",notify_parent:o.notify==="on",reporter_name:S.mem.full_name}));toast("Report saved.");await loadDash()}
+    else if(k==="asg"){var g4=isSec()?curGrp():null;ok(await sb.from("assignments").insert({school_id:S.school.id,grade:g4?g4.grade:S.mem.grade,stream:(g4?g4.stream:S.mem.stream)||null,subject:g4?g4.subject:"",title:o.title,body:o.body,author_name:S.mem.full_name}));toast("Posted.");await loadDash()}
+    else if(k==="fee"){var fee=parseFloat(o.fee)||0,bfee=String(o.bfee||"").trim()===""?null:parseFloat(o.bfee);if(bfee!==null&&isNaN(bfee)){toast("Enter the boarding fee as a number.");return}ok(await sb.rpc("set_grade_fee",{p_school:S.school.id,p_grade:o.grade,p_fee:fee,p_boarding_fee:bfee}));toast("Fee saved.");await loadDash()}
+    else if(k==="hatt"){var hr=homeRoster().map(function(x){return{school_id:S.school.id,student_id:x.id,grade:x.grade,date:S.attDate,subject:"",status:o["s_"+x.id]||"present"}});ok(await sb.from("attendance").upsert(hr,{onConflict:"student_id,date,subject"}));toast("Class register saved.");await loadDash()}
+    else if(k==="hstu"){var hph=String(o.ph||"").replace(/[^0-9+]/g,"");ok(await sb.from("students").insert({school_id:S.school.id,name:o.name,grade:S.mem.home_grade,stream:S.mem.home_stream||null,boarding:o.boarding==="1",guardian_name:o.g,guardian_phone:hph}));toast("Pupil added.");await loadDash()}
+    else if(k==="att"){var sg=isSec()?curGrp().subject:"";var rows=roster().map(function(x){return{school_id:S.school.id,student_id:x.id,grade:x.grade,date:S.attDate,subject:sg,status:o["s_"+x.id]||"present"}});ok(await sb.from("attendance").upsert(rows,{onConflict:"student_id,date,subject"}));toast("Register saved.");await loadDash()}
+    else if(k==="marks"){var g5=curGrp(),mrows=[];roster().forEach(function(x){var raw=o["mk_"+x.id];if(raw===""||raw===undefined)return;var v=parseFloat(raw);if(isNaN(v)||v<0||v>100)throw new Error("Marks must be between 0 and 100.");mrows.push({school_id:S.school.id,student_id:x.id,grade:x.grade,term:S.term,subject:g5.subject,mark:v,comment:o["cm_"+x.id]||null,teacher_name:S.mem.full_name,updated_at:new Date().toISOString()})});
+      if(!mrows.length){toast("Enter at least one mark.");return}
+      ok(await sb.from("subject_marks").upsert(mrows,{onConflict:"student_id,term,subject"}));toast("Marks saved.");await loadDash()}
+    else if(k==="cmp"){var s2=S.stu.filter(function(x){return x.id===S.cmpStu})[0],c2=S.rcAll.filter(function(x){return x.student_id===s2.id})[0];
+      if(isSec())ok(await sb.from("report_cards").upsert({school_id:S.school.id,student_id:s2.id,grade:s2.grade,term:S.term,comment:o.comment||null,teacher_name:S.mem.full_name,updated_at:new Date().toISOString()},{onConflict:"student_id,term"}));
+      else ok(await sb.from("report_cards").update({comment:o.comment||null,updated_at:new Date().toISOString()}).eq("id",c2.id));
+      toast("Saved.");await loadDash()}
+    else if(k==="addsub"){ok(await sb.from("teaching_assignments").insert({school_id:S.school.id,user_id:o.t,subject:o.subject,grade:splitC(o.grade).grade,stream:splitC(o.grade).stream||null}));toast("Subject added.");await loadDash()}
+    else if(k==="aset"){var upd={apps_open:o.open==="on",apps_close:o.close||null};ok(await sb.from("schools").update(upd).eq("id",S.school.id));S.school.apps_open=upd.apps_open;S.school.apps_close=upd.apps_close;toast("Saved.");render()}
+    else if(k==="addstr"){var nl=o.names.split(/[,;\n]/).map(function(z){return z.trim()}).filter(Boolean),have1=strOf(o.grade).map(function(z){return z.name.toLowerCase()}),seen1={},rowsS=[];
+      nl.forEach(function(z){var lk=z.toLowerCase();if(z.length>30||have1.indexOf(lk)>-1||seen1[lk])return;seen1[lk]=1;rowsS.push({school_id:S.school.id,grade:o.grade,name:z})});
+      if(!rowsS.length){toast("Those streams already exist, or the names are too long.");return}
+      ok(await sb.from("streams").insert(rowsS));toast(rowsS.length+" stream"+(rowsS.length===1?"":"s")+" added to "+o.grade+".");await loadDash()}
+    else if(k==="addag"){ok(await sb.from("application_grades").upsert({school_id:S.school.id,grade:o.grade,places:parseInt(o.places)||0},{onConflict:"school_id,grade"}));toast("Saved.");await loadDash()}
+    else if(k==="apply"){ok(await sb.rpc("submit_application",{p_applicant:S.apKid,p_school:S.apSchool,p_grade:S.apGrade}));toast("Application sent.");await loadParent();S.view="papp";render()}
+    else if(k==="kid"){
+      if(!/^\+?[0-9 ]{9,16}$/.test(o.pph)){toast("Enter the parent’s WhatsApp number, for example +263771234567.");return}
+      if(o.bd==="1"&&!o.gender){toast("Choose the child’s gender for boarding.");return}
+      var ex=S.kids.filter(function(x){return x.id===S.chId})[0]||null,g7=[],f4=[],q;
+      for(q=0;q<6;q++){if(o["g7s"+q]&&o["g7r"+q])g7.push({subject:o["g7s"+q],result:o["g7r"+q]})}
+      for(q=0;q<10;q++){if(o["f4s"+q]&&o["f4r"+q])f4.push({subject:o["f4s"+q],result:o["f4r"+q]})}
+      var bcp=ex?ex.birth_cert:null,bf=f.querySelector('input[name="bcfile"]');if(bf&&bf.files[0])bcp=await uploadSlip(bf.files[0],"birthcert");
+      var g7p=ex?ex.grade7_slip:null,f4p=ex?ex.form4_slip:null,fg=f.querySelector('input[name="g7file"]'),ff=f.querySelector('input[name="f4file"]');
+      if(fg&&fg.files[0])g7p=await uploadSlip(fg.files[0],"grade7");
+      if(ff&&ff.files[0])f4p=await uploadSlip(ff.files[0],"form4");
+      var row={child_name:o.cname,date_of_birth:o.dob||null,parent_name:o.pname,parent_phone:o.pph,previous_school:o.prev||null,gender:o.gender||null,boarding:o.bd==="1",birth_cert:bcp,grade7:g7,grade7_slip:g7p,form4:f4,form4_slip:f4p,updated_at:new Date().toISOString()};
+      if(ex)ok(await sb.from("applicants").update(row).eq("id",ex.id));else ok(await sb.from("applicants").insert(row));
+      await loadParent();S.chId=null;S.view="papp";toast("Saved.");render()}
+    else if(k==="set"){var up={paynow_url:o.pay||null,ecocash_number:o.eco||null,ecocash_name:o.econame||null};ok(await sb.from("schools").update(up).eq("id",S.school.id));S.school.paynow_url=up.paynow_url;S.school.ecocash_number=up.ecocash_number;S.school.ecocash_name=up.ecocash_name;toast("Saved.");render()}
+    else if(k==="rate"){ok(await sb.from("exchange_rates").insert({school_id:S.school.id,term:o.term,zig_per_usd:parseFloat(o.rate)}));toast("Rate saved.");await loadDash()}
+    else if(k==="card"){var mk=[],n=parseInt(o.n)||8,q;for(q=0;q<n;q++){var sj=o["sub"+q],v=parseFloat(o["mk"+q]);if(sj&&!isNaN(v)){if(v<0||v>100){toast("Marks must be between 0 and 100.");return}mk.push({subject:sj,mark:v,comment:o["cm"+q]||""})}}
+      if(!mk.length){toast("Enter at least one subject and mark.");return}
+      var st=S.stu.filter(function(x){return x.id===S.rcStu})[0];
+      ok(await sb.from("report_cards").upsert({school_id:S.school.id,student_id:st.id,grade:st.grade,term:S.term,marks:mk,comment:o.comment||null,teacher_name:S.mem.full_name,updated_at:new Date().toISOString()},{onConflict:"student_id,term"}));toast("Report saved.");await loadDash()}
+  }catch(x){fail(x)}
+  if(btn)btn.disabled=false;
+});
+boot();
+})();
+</script>
+</body>
+</html>

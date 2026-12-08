@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Secrets - never upload these
+.env
+.env.*
+*.keystore
+*.jks
+keystore.properties
+google-services.json
+*api*key*.txt
+*password*.txt
+*token*.txt
+
+# Android build output and machine-specific files
+local.properties
+.gradle/
+build/
+*.apk
+*.aab
+release/
+.idea/
+*.iml
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
